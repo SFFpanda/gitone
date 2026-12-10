@@ -224,19 +224,27 @@
     // seeded random so the layout is the same on every visit
     let seed = 7;
     const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    const KINDS = ['star', 'star', 'star', 'star', 'star', 'star', 'bit', 'bit', 'bit', 'bit', 'hex', 'cell', 'helix', 'lock', 'shield', 'node', 'brace'];
+    // a balanced mix so every interest shows up: stars, bits, biology, security, CS and robotics
+    const KINDS = [
+      'star', 'star', 'star', 'star', 'star', 'star', 'bit', 'bit', 'bit',
+      'hex', 'cell', 'helix',                                   // biology
+      'lock', 'shield', 'glider', 'key', 'print', 'bug', 'txt', // cybersecurity
+      'brace', 'node', 'chip', 'tree', 'branch', 'txt',         // computer science
+      'gear', 'arm', 'bot', 'servo'                             // robotics
+    ];
+    const TEXTS = ['>_', 'flag{ }', '</>', 'λ', '0x7F', '#!', 'sudo', '&&', '0xDEAD', 'ssh', '∑'];
 
     const build = () => {
       seed = 7;
-      const n = Math.round((W * H) / 26000);
+      const n = Math.round((W * H) / 21000);
       items = Array.from({ length: n }, () => {
         const kind = KINDS[Math.floor(rnd() * KINDS.length)];
         return {
           kind, x: rnd() * W, y: rnd() * H,
-          s: kind === 'star' ? 1.6 + Math.pow(rnd(), 2) * 3.6 : 9 + rnd() * 6,
+          s: kind === 'star' ? 1.6 + Math.pow(rnd(), 2) * 3.6 : 11 + rnd() * 6,
           depth: 0.15 + rnd() * 0.5,                 // parallax strength
           phase: rnd() * Math.PI * 2, speed: 0.4 + rnd() * 0.8,
-          rot: (rnd() - 0.5) * 0.6, ch: rnd() > 0.5 ? '1' : '0',
+          rot: (rnd() - 0.5) * 0.6, ch: rnd() > 0.5 ? '1' : '0', str: TEXTS[Math.floor(rnd() * TEXTS.length)],
           tint: rnd() < 0.18 ? 'teal' : rnd() < 0.3 ? 'gold' : 'silver'
         };
       });
@@ -263,11 +271,14 @@
         case 'cell':              // membrane + nucleus
           g.ellipse(0, 0, s, s * 0.78, 0, 0, Math.PI * 2); g.stroke();
           g.beginPath(); g.arc(s * 0.2, -s * 0.05, s * 0.3, 0, Math.PI * 2); break;
-        case 'helix':             // tiny double strand
-          for (let y = -s; y <= s; y += 1) g.lineTo(Math.sin(y / s * Math.PI) * s * 0.45, y);
-          g.moveTo(Math.sin(-Math.PI + Math.PI) * s * 0.45, -s);
-          for (let y = -s; y <= s; y += 1) g.lineTo(-Math.sin(y / s * Math.PI) * s * 0.45, y);
+        case 'helix': {           // tiny double strand: two turns with base-pair rungs
+          const w = s * 0.42, L = s * 1.2, f = y => Math.sin((y / L) * Math.PI * 2) * w;
+          for (let y = -L; y <= L; y += 1) g.lineTo(f(y), y);
+          g.moveTo(-f(-L), -L);
+          for (let y = -L; y <= L; y += 1) g.lineTo(-f(y), y);
+          for (let y = -L + L / 4; y < L; y += L / 4) { g.moveTo(f(y), y); g.lineTo(-f(y), y); }
           break;
+        }
         case 'lock':
           g.rect(-s * 0.6, -s * 0.1, s * 1.2, s * 0.95);
           g.moveTo(-s * 0.38, -s * 0.1); g.arc(0, -s * 0.1, s * 0.38, Math.PI, 0); break;
@@ -275,6 +286,71 @@
           g.moveTo(0, -s); g.lineTo(s * 0.8, -s * 0.65); g.lineTo(s * 0.75, s * 0.1);
           g.quadraticCurveTo(s * 0.5, s * 0.75, 0, s); g.quadraticCurveTo(-s * 0.5, s * 0.75, -s * 0.75, s * 0.1);
           g.lineTo(-s * 0.8, -s * 0.65); g.closePath(); break;
+        case 'txt': g.font = `400 ${s + 1}px "JetBrains Mono", monospace`; g.fillText(it.str, 0, 0); return;
+        case 'glider': {          // the hacker emblem (Game of Life glider)
+          const c = s * 0.55;
+          [[0, -1], [1, 0], [-1, 1], [0, 1], [1, 1]].forEach(([x, y]) => { g.moveTo(x * c + c * 0.28, y * c); g.arc(x * c, y * c, c * 0.28, 0, Math.PI * 2); });
+          g.fill(); g.beginPath();
+          for (let k = -1.5; k <= 1.5; k++) { g.moveTo(k * c, -1.5 * c); g.lineTo(k * c, 1.5 * c); g.moveTo(-1.5 * c, k * c); g.lineTo(1.5 * c, k * c); }
+          g.globalAlpha = 0.5; g.stroke(); g.globalAlpha = 1; return;
+        }
+        case 'key':
+          g.arc(-s * 0.55, 0, s * 0.42, 0, Math.PI * 2);
+          g.moveTo(-s * 0.13, 0); g.lineTo(s * 1.1, 0); g.moveTo(s * 0.75, 0); g.lineTo(s * 0.75, s * 0.35);
+          g.moveTo(s * 1.05, 0); g.lineTo(s * 1.05, s * 0.28); break;
+        case 'print':             // fingerprint arcs
+          for (let k = 1; k <= 4; k++) { g.moveTo(Math.cos(3.6) * s * k * 0.25, Math.sin(3.6) * s * k * 0.3); g.ellipse(0, 0, s * k * 0.25, s * k * 0.3, 0, 3.6, 3.6 + 4.6); }
+          break;
+        case 'bug':
+          g.ellipse(0, s * 0.1, s * 0.42, s * 0.6, 0, 0, Math.PI * 2); g.moveTo(s * 0.25, -s * 0.55); g.arc(0, -s * 0.55, s * 0.25, 0, Math.PI * 2);
+          [-0.15, 0.2, 0.5].forEach(y => { g.moveTo(-s * 0.42, y * s); g.lineTo(-s * 0.85, y * s - s * 0.15); g.moveTo(s * 0.42, y * s); g.lineTo(s * 0.85, y * s - s * 0.15); });
+          g.moveTo(0, -s * 0.45); g.lineTo(0, s * 0.7); break;
+        case 'chip':
+          g.rect(-s * 0.55, -s * 0.55, s * 1.1, s * 1.1); g.rect(-s * 0.22, -s * 0.22, s * 0.44, s * 0.44);
+          [-0.3, 0, 0.3].forEach(k => {
+            g.moveTo(k * s, -s * 0.55); g.lineTo(k * s, -s * 0.85); g.moveTo(k * s, s * 0.55); g.lineTo(k * s, s * 0.85);
+            g.moveTo(-s * 0.55, k * s); g.lineTo(-s * 0.85, k * s); g.moveTo(s * 0.55, k * s); g.lineTo(s * 0.85, k * s);
+          }); break;
+        case 'tree': {            // small binary tree
+          const pts = [[0, -0.8], [-0.6, 0], [0.6, 0], [-0.9, 0.8], [-0.3, 0.8], [0.9, 0.8]];
+          [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5]].forEach(([a, b]) => { g.moveTo(pts[a][0] * s, pts[a][1] * s); g.lineTo(pts[b][0] * s, pts[b][1] * s); });
+          g.stroke(); g.beginPath();
+          pts.forEach(([x, y]) => { g.moveTo(x * s + s * 0.14, y * s); g.arc(x * s, y * s, s * 0.14, 0, Math.PI * 2); });
+          g.fill(); return;
+        }
+        case 'branch':            // git branch & merge
+          g.moveTo(-s * 0.4, -s); g.lineTo(-s * 0.4, s);
+          g.moveTo(-s * 0.4, -s * 0.3); g.quadraticCurveTo(s * 0.5, -s * 0.3, s * 0.5, s * 0.3); g.stroke(); g.beginPath();
+          [[-0.4, -1], [-0.4, 1], [0.5, 0.3]].forEach(([x, y]) => { g.moveTo(x * s + s * 0.16, y * s); g.arc(x * s, y * s, s * 0.16, 0, Math.PI * 2); });
+          g.fill(); return;
+        case 'gear': {            // eight square teeth
+          const teeth = 8, R = s * 0.85, r = s * 0.64, hw = Math.PI / teeth * 0.45;
+          for (let k = 0; k < teeth; k++) {
+            const t = (Math.PI * 2 * k) / teeth;
+            g.lineTo(Math.cos(t - hw * 1.25) * r, Math.sin(t - hw * 1.25) * r);
+            g.lineTo(Math.cos(t - hw) * R, Math.sin(t - hw) * R);
+            g.lineTo(Math.cos(t + hw) * R, Math.sin(t + hw) * R);
+            g.lineTo(Math.cos(t + hw * 1.25) * r, Math.sin(t + hw * 1.25) * r);
+          }
+          g.closePath(); g.moveTo(s * 0.25, 0); g.arc(0, 0, s * 0.25, 0, Math.PI * 2); break;
+        }
+        case 'arm':               // base, two links and a gripper
+          g.moveTo(-s, s * 0.9); g.lineTo(-s * 0.2, s * 0.9);
+          g.moveTo(-s * 0.6, s * 0.9); g.lineTo(-s * 0.6, s * 0.1); g.lineTo(s * 0.3, -s * 0.5); g.lineTo(s * 0.85, -s * 0.1);
+          g.moveTo(s * 0.85, -s * 0.1); g.lineTo(s * 1.15, -s * 0.35); g.moveTo(s * 0.85, -s * 0.1); g.lineTo(s * 1.15, s * 0.15);
+          g.stroke(); g.beginPath();
+          [[-0.6, 0.1], [0.3, -0.5]].forEach(([x, y]) => { g.moveTo(x * s + s * 0.13, y * s); g.arc(x * s, y * s, s * 0.13, 0, Math.PI * 2); });
+          g.fill(); return;
+        case 'bot':               // little robot head with antenna
+          g.roundRect ? g.roundRect(-s * 0.7, -s * 0.4, s * 1.4, s * 1.05, s * 0.25) : g.rect(-s * 0.7, -s * 0.4, s * 1.4, s * 1.05);
+          g.moveTo(0, -s * 0.4); g.lineTo(0, -s * 0.8); g.moveTo(s * 0.12, -s * 0.9); g.arc(0, -s * 0.9, s * 0.12, 0, Math.PI * 2);
+          g.moveTo(-s * 0.15, s * 0.05); g.arc(-s * 0.3, s * 0.05, s * 0.15, 0, Math.PI * 2);
+          g.moveTo(s * 0.45, s * 0.05); g.arc(s * 0.3, s * 0.05, s * 0.15, 0, Math.PI * 2);
+          g.moveTo(-s * 0.3, s * 0.4); g.lineTo(s * 0.3, s * 0.4); break;
+        case 'servo':             // servo body with horn
+          g.rect(-s * 0.8, -s * 0.35, s * 1.6, s * 0.8); g.moveTo(-s * 0.95, -s * 0.1); g.lineTo(s * 0.95, -s * 0.1);
+          g.moveTo(s * 0.55, -s * 0.35); g.arc(s * 0.4, -s * 0.35, s * 0.15, 0, Math.PI * 2);
+          g.moveTo(s * 0.4, -s * 0.5); g.lineTo(-s * 0.2, -s * 0.75); break;
         case 'node':              // circuit trace ending in a via
           g.moveTo(-s * 1.4, s * 0.6); g.lineTo(-s * 0.2, s * 0.6); g.lineTo(s * 0.6, -s * 0.2); g.lineTo(s * 1.2, -s * 0.2); g.stroke();
           g.beginPath(); g.arc(s * 1.45, -s * 0.2, s * 0.25, 0, Math.PI * 2); break;
@@ -301,7 +377,7 @@
           g.restore(); continue;
         }
         g.rotate(it.rot);
-        const base = it.kind === 'bit' || it.kind === 'brace' ? 0.11 : 0.13;
+        const base = it.kind === 'bit' || it.kind === 'brace' || it.kind === 'txt' ? 0.12 : 0.165;
         glyph(it, base * (0.7 + twinkle * 0.3));
         g.restore();
       }
