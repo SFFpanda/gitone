@@ -179,6 +179,104 @@
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => draw());
   }
 
+
+  /* ---------- ambient background: gold stars, bits, and tiny CS / bio / security marks ---------- */
+  const amb = document.getElementById('ambient');
+  if (amb) {
+    const g = amb.getContext('2d');
+    let W = 0, H = 0, items = [];
+    // seeded random so the layout is the same on every visit
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const KINDS = ['star', 'star', 'star', 'star', 'bit', 'bit', 'bit', 'bit', 'hex', 'cell', 'helix', 'lock', 'shield', 'node', 'brace'];
+
+    const build = () => {
+      seed = 7;
+      const n = Math.round((W * H) / 26000);
+      items = Array.from({ length: n }, () => {
+        const kind = KINDS[Math.floor(rnd() * KINDS.length)];
+        return {
+          kind, x: rnd() * W, y: rnd() * H,
+          s: kind === 'star' ? 2 + rnd() * 3.5 : 9 + rnd() * 6,
+          depth: 0.15 + rnd() * 0.5,                 // parallax strength
+          phase: rnd() * Math.PI * 2, speed: 0.4 + rnd() * 0.8,
+          rot: (rnd() - 0.5) * 0.6, ch: rnd() > 0.5 ? '1' : '0',
+          tint: rnd() < 0.18 ? 'teal' : rnd() < 0.3 ? 'gold' : 'silver'
+        };
+      });
+    };
+    const size = () => {
+      const d = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      amb.width = W * d; amb.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+      build();
+    };
+    const col = (t, a) => t === 'teal' ? `rgba(79,209,197,${a})` : t === 'gold' ? `rgba(201,169,110,${a})` : `rgba(232,236,241,${a})`;
+
+    const glyph = (it, a) => {
+      const s = it.s;
+      g.strokeStyle = col(it.tint, a); g.fillStyle = col(it.tint, a); g.lineWidth = 1.1;
+      g.beginPath();
+      switch (it.kind) {
+        case 'star': {            // four-point sparkle, like a cut-diamond glint
+          g.fillStyle = `rgba(201,169,110,${a * 3.2})`;
+          if (s > 4.6) { g.shadowColor = 'rgba(201,169,110,.5)'; g.shadowBlur = 8; }
+          g.moveTo(0, -s * 2); g.quadraticCurveTo(0, 0, s * 2, 0); g.quadraticCurveTo(0, 0, 0, s * 2);
+          g.quadraticCurveTo(0, 0, -s * 2, 0); g.quadraticCurveTo(0, 0, 0, -s * 2); g.fill(); return;
+        }
+        case 'bit': g.font = `500 ${s + 3}px "JetBrains Mono", monospace`; g.fillText(it.ch, 0, 0); return;
+        case 'brace': g.font = `400 ${s + 2}px "JetBrains Mono", monospace`; g.fillText('{ }', 0, 0); return;
+        case 'hex':               // benzene-style ring with one bond
+          for (let k = 0; k < 6; k++) { const t = Math.PI / 3 * k + Math.PI / 6; g.lineTo(Math.cos(t) * s, Math.sin(t) * s); }
+          g.closePath(); g.moveTo(s * 0.87, -s * 0.5); g.lineTo(s * 1.7, -s); break;
+        case 'cell':              // membrane + nucleus
+          g.ellipse(0, 0, s, s * 0.78, 0, 0, Math.PI * 2); g.stroke();
+          g.beginPath(); g.arc(s * 0.2, -s * 0.05, s * 0.3, 0, Math.PI * 2); break;
+        case 'helix':             // tiny double strand
+          for (let y = -s; y <= s; y += 1) g.lineTo(Math.sin(y / s * Math.PI) * s * 0.45, y);
+          g.moveTo(Math.sin(-Math.PI + Math.PI) * s * 0.45, -s);
+          for (let y = -s; y <= s; y += 1) g.lineTo(-Math.sin(y / s * Math.PI) * s * 0.45, y);
+          break;
+        case 'lock':
+          g.rect(-s * 0.6, -s * 0.1, s * 1.2, s * 0.95);
+          g.moveTo(-s * 0.38, -s * 0.1); g.arc(0, -s * 0.1, s * 0.38, Math.PI, 0); break;
+        case 'shield':
+          g.moveTo(0, -s); g.lineTo(s * 0.8, -s * 0.65); g.lineTo(s * 0.75, s * 0.1);
+          g.quadraticCurveTo(s * 0.5, s * 0.75, 0, s); g.quadraticCurveTo(-s * 0.5, s * 0.75, -s * 0.75, s * 0.1);
+          g.lineTo(-s * 0.8, -s * 0.65); g.closePath(); break;
+        case 'node':              // circuit trace ending in a via
+          g.moveTo(-s * 1.4, s * 0.6); g.lineTo(-s * 0.2, s * 0.6); g.lineTo(s * 0.6, -s * 0.2); g.lineTo(s * 1.2, -s * 0.2); g.stroke();
+          g.beginPath(); g.arc(s * 1.45, -s * 0.2, s * 0.25, 0, Math.PI * 2); break;
+      }
+      g.stroke();
+    };
+
+    let time = 0;
+    const paint = () => {
+      g.clearRect(0, 0, W, H);
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      const sy = window.scrollY;
+      for (const it of items) {
+        // drift with scroll (parallax) and wrap around the screen
+        let y = (it.y - sy * it.depth) % (H + 40); if (y < -20) y += H + 40;
+        const x = it.x + Math.sin(time * 0.15 * it.speed + it.phase) * 6;
+        const twinkle = 0.55 + 0.45 * Math.sin(time * it.speed + it.phase);
+        const base = it.kind === 'star' ? 0.1 : it.kind === 'bit' || it.kind === 'brace' ? 0.11 : 0.13;
+        g.save(); g.translate(x, y); g.rotate(it.rot);
+        glyph(it, base * (it.kind === 'star' ? twinkle : 0.7 + twinkle * 0.3));
+        g.restore();
+      }
+    };
+    const loop = () => { time += 0.016; paint(); requestAnimationFrame(loop); };
+
+    size();
+    window.addEventListener('resize', size);
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+      if (reduceMotion) { paint(); window.addEventListener('scroll', paint, { passive: true }); }
+      else loop();
+    });
+  }
+
   /* ---------- lightbox: certificates & video ---------- */
   const dialog = document.getElementById('lightbox');
   const content = document.getElementById('lightbox-content');
