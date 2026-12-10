@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Samiha Farhat Fiza — Portfolio</title>
+  <meta name="description" content="Samiha Farhat Fiza — CSE undergraduate at RUET exploring cybersecurity, robotics and computational biology.">
+  <meta name="theme-color" content="#07080a">
+  <meta property="og:title" content="Samiha Farhat Fiza — Portfolio">
+  <meta property="og:description" content="CSE undergrad at RUET · bridging computer science and the life sciences.">
+  <meta property="og:image" content="assets/img/aetherarm.jpg">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2 30 16 16 30 2 16Z' fill='%2307080a' stroke='%23c9a96e' stroke-width='2'/><path d='M16 9 23 16 16 23 9 16Z' fill='%234fd1c5'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav" id="top">
+    <a class="nav__brand" href="#top" aria-label="Back to top">
+      <span class="gem" aria-hidden="true"></span><span>SFF</span>
+    </a>
+    <button class="nav__toggle mono" type="button" aria-expanded="false" aria-controls="nav-links">menu</button>
+    <nav aria-label="Sections">
+      <ul class="nav__links" id="nav-links">
+        <li><a href="#about">about</a></li>
+        <li><a href="#achievements">achievements</a></li>
+        <li><a href="#projects">projects</a></li>
+        <li><a href="#journey">journey</a></li>
+        <li><a href="#skills">skills</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ===================== HERO ===================== -->
+    <section class="hero">
+      <canvas class="hero__helix" id="helix" aria-hidden="true"></canvas>
+      <div class="hero__inner">
+        <p class="mono kicker"><span class="dot"></span> CSE undergrad · RUET · Rajshahi, Bangladesh</p>
+        <h1 class="hero__name">
+          <span class="diamond-text">Samiha</span>
+          <span class="diamond-text">Farhat Fiza</span>
+        </h1>
+        <p class="hero__tag">Bridging computer science and the life sciences.</p>
+        <p class="mono hero__typed" aria-label="Interests: cybersecurity, robotics, research, computational biology">
+          <span class="prompt">~$</span> exploring <span class="typed" id="typed">cybersecurity</span><span class="caret" aria-hidden="true"></span>
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--solid" href="#projects">View my work</a>
+          <a class="btn" href="https://github.com/SFFpanda" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/samiha-farhat-fiza-8b6a92341/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <a class="hero__scroll mono" href="#about">scroll <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="section" id="about">
+      <h2 class="section__label mono reveal"><span>~/</span>about</h2>
+      <div class="about">
+        <figure class="about__avatar reveal">
+          <!-- To change your photo: replace assets/img/avatar.jpg (square image works best) -->
+          <div class="facet"><img src="assets/img/avatar.jpg" alt="Samiha's panda avatar" width="400" height="400"></div>
+        </figure>
+        <div class="about__text reveal">
+          <p class="lead"><em>Assalamualaikum!</em> I'm Samiha Farhat Fiza, a junior studying Computer Science &amp; Engineering at Rajshahi University of Engineering &amp; Technology.</p>
+          <p>I'm drawn to the spaces where disciplines meet. My interests span <strong>cybersecurity</strong>, <strong>robotics</strong> and <strong>computational biology</strong>, and I hope to bridge computer science and the biological sciences through research. Along the way I've built Arduino-driven robots, competed in my first CTF, and set my sights on a path in academia.</p>
+          <p>Always open to meaningful collaboration, and always learning.</p>
+        </div>
+      </div>
+
+      <ul class="interests">
+        <li class="interest reveal">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 33 9v10c0 8-5.5 14-13 17C12.5 33 7 27 7 19V9Z"/><path d="M15 20l4 4 7-8"/></svg>
+          <h3>Cybersecurity</h3>
+          <p>Web &amp; binary exploitation, crypto and forensics through CTFs.</p>
+        </li>
+        <li class="interest reveal">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="9" cy="32" r="3"/><path d="M9 29 16 17l10 4 6-10"/><circle cx="16" cy="17" r="2.2"/><circle cx="26" cy="21" r="2.2"/><path d="M32 11l3-3m-3 3-4-1"/></svg>
+          <h3>Robotics</h3>
+          <p>Microcontrollers, servo control and hardware–software integration.</p>
+        </li>
+        <li class="interest reveal">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 14 20 6l16 8-16 8Z"/><path d="M10 17v9c0 3 4.5 5 10 5s10-2 10-5v-9"/><path d="M36 14v9"/></svg>
+          <h3>Academia</h3>
+          <p>Curious by default, with research as the long-term path.</p>
+        </li>
+        <li class="interest reveal">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 4c0 10 16 10 16 16S12 26 12 36"/><path d="M28 4c0 10-16 10-16 16s16 6 16 16"/><path d="M14 9h12M15 31h10M17 15h6M17 25h6"/></svg>
+          <h3>Computational Biology</h3>
+          <p>Where code meets cells: the bridge I want to help build.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== ACHIEVEMENTS ===================== -->
+    <section class="section" id="achievements">
+      <h2 class="section__label mono reveal"><span>~/</span>achievements</h2>
+      <!-- TODO(CTF): fill in competition name, date and team name once the LinkedIn post is ready -->
+      <article class="trophy reveal">
+        <div class="trophy__rank">
+          <span class="mono trophy__hash">rank</span>
+          <span class="trophy__num">29<sup>th</sup></span>
+        </div>
+        <div class="trophy__body">
+          <p class="mono trophy__meta">Capture The Flag · first CTF · team event</p>
+          <h3>Qualified for the on-site finals</h3>
+          <p>In my very first CTF competition, our team placed <strong>29th</strong> in the online round and advanced to the on-site finals. I focused on <strong>web</strong> and <strong>binary exploitation</strong> challenges.</p>
+          <ul class="tags"><li>web exploitation</li><li>binary exploitation</li><li>teamwork</li></ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================== PROJECTS ===================== -->
+    <section class="section" id="projects">
+      <h2 class="section__label mono reveal"><span>~/</span>projects</h2>
+
+      <article class="project project--feature reveal">
+        <div class="project__media">
+          <video class="project__video" src="assets/video/aetherarm-loop.mp4" poster="assets/video/aetherarm-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The AetherArm robotic arm moving"></video>
+          <button class="play mono" type="button" data-video="assets/video/aetherarm-story.mp4">▶ watch the 1-min build story</button>
+        </div>
+        <div class="project__body">
+          <p class="mono project__meta">robotics · team AetherArm · RoboDuino Workshop, Dec 2025</p>
+          <h3>AetherArm: Arduino-controlled robotic arm</h3>
+          <p>A functional robotic arm (affectionately named <em>Coco-Chan</em>) designed and built by our team in one week of hands-on hardware and embedded programming. We split the system into modules, integrated the components and delivered a working prototype on a tight timeline.</p>
+          <ul class="bullets">
+            <li>PWM-based servo motor control with real-time actuation</li>
+            <li>Sensor interfacing and breadboard circuit design &amp; debugging</li>
+            <li>End-to-end hardware–software integration</li>
+          </ul>
+          <ul class="tags"><li>Arduino UNO</li><li>Embedded C</li><li>Servos</li><li>PWM</li></ul>
+        </div>
+      </article>
+
+      <div class="grid">
+        <article class="project reveal">
+          <div class="project__art" aria-hidden="true">
+            <svg viewBox="0 0 320 180">
+              <rect x="40" y="30" width="240" height="120" rx="8" class="a-frame"/>
+              <path d="M40 52h240" class="a-frame"/>
+              <circle cx="54" cy="41" r="3" class="a-dot"/><circle cx="64" cy="41" r="3" class="a-dot"/><circle cx="74" cy="41" r="3" class="a-dot"/>
+              <rect x="56" y="66" width="70" height="66" rx="4" class="a-panel"/>
+              <path d="M140 70h120M140 86h96M140 102h110M140 118h70" class="a-line"/>
+              <path d="M66 82h50M66 96h38M66 110h46" class="a-line a-line--teal"/>
+            </svg>
+          </div>
+          <div class="project__body">
+            <p class="mono project__meta">web · 2-1 semester project</p>
+            <h3>TSCP: Teacher-Student Common Platform</h3>
+            <p>A web platform connecting teachers and students in one place. Teachers share class materials, take attendance and publish CT marks; students ask questions and practice from lecture slides.</p>
+            <ul class="bullets">
+              <li>AI question generator: upload a document and generate practice questions (ChatGPT integration)</li>
+              <li>Information desk and complaint desk for teacher–student communication</li>
+            </ul>
+            <ul class="tags"><li>JavaScript</li><li>MongoDB</li><li>HTML</li><li>CSS</li></ul>
+            <!-- The repo is private right now. Make it public, then uncomment the link below. -->
+            <!-- <a class="link mono" href="https://github.com/echo-Zer0/TSCP" target="_blank" rel="noopener">view on GitHub →</a> -->
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project__art" aria-hidden="true">
+            <svg viewBox="0 0 320 180">
+              <path d="M20 140C80 140 70 40 140 40s60 100 120 100 40-60 40-60" class="a-track"/>
+              <path id="lfrpath" d="M20 140C80 140 70 40 140 40s60 100 120 100 40-60 40-60" fill="none" stroke="none"/>
+              <g class="a-bot">
+                <rect x="-12" y="-9" width="24" height="18" rx="3"/>
+                <circle cx="-7" cy="-11" r="2.5"/><circle cx="7" cy="-11" r="2.5"/>
+                <circle cx="-7" cy="11" r="2.5"/><circle cx="7" cy="11" r="2.5"/>
+                <animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#lfrpath"/></animateMotion>
+              </g>
+            </svg>
+          </div>
+          <div class="project__body">
+            <p class="mono project__meta">robotics · team build · Road to TrackPilot, Jan 2025</p>
+            <h3>Line Follower Robot</h3>
+            <p>Our team built a line-following robot from scratch, taking it from circuit design to programming, testing and the final run, while learning microcontrollers, robot kinematics and control systems.</p>
+            <ul class="tags"><li>Microcontrollers</li><li>Sensors</li><li>Control systems</li><li>Debugging</li></ul>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project__photo">
+            <img src="assets/img/iot-team.jpg" alt="Samiha and teammates presenting their IoT device at the IoT Fundamentals workshop" loading="lazy" width="1200" height="659">
+          </div>
+          <div class="project__body">
+            <p class="mono project__meta">iot · team showcase · Dec 2025</p>
+            <h3>First Connected Device</h3>
+            <p>Our team's hands-on IoT build at the <em>IoT Fundamentals</em> workshop: a microcontroller-powered device that talks to the network, presented live to the session.</p>
+            <ul class="tags"><li>ESP32</li><li>Arduino IDE</li><li>Wi-Fi</li><li>IoT</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== JOURNEY ===================== -->
+    <section class="section" id="journey">
+      <h2 class="section__label mono reveal"><span>~/</span>journey</h2>
+      <ol class="timeline">
+        <li class="tl reveal">
+          <span class="mono tl__date">Aug 2026</span>
+          <div class="tl__body">
+            <h3>Beyond Algorithms: Machine Learning &amp; Deep Learning</h3>
+            <p class="tl__org">IEEE Computer Society RUET SBC × IEEE RUET Student Branch</p>
+            <p>How models learn, how AI, ML, DL and GenAI build on one another, and why domain knowledge matters as much as data.</p>
+            <button class="link mono" type="button" data-cert="assets/certs/ml-dl.jpg">view certificate →</button>
+          </div>
+        </li>
+        <li class="tl reveal">
+          <span class="mono tl__date">Dec 2025</span>
+          <div class="tl__body">
+            <h3>IoT Fundamentals: Creating Your First Connected Device</h3>
+            <p class="tl__org">IEEE RUET RAS SBC × IEEE RUET SB × Robotic Society of RUET</p>
+            <p>IoT concepts, connected devices and their real-world applications, with a hands-on team project.</p>
+            <button class="link mono" type="button" data-cert="assets/certs/iot-fundamentals.jpg">view certificate →</button>
+          </div>
+        </li>
+        <li class="tl reveal">
+          <span class="mono tl__date">Dec 2025</span>
+          <div class="tl__body">
+            <h3>RoboDuino Workshop</h3>
+            <p class="tl__org">Robotic Society of RUET</p>
+            <p>Microcontrollers, sensors and robotics fundamentals, where team AetherArm built a working robotic arm.</p>
+            <button class="link mono" type="button" data-cert="assets/certs/roboduino.jpg">view certificate →</button>
+          </div>
+        </li>
+        <li class="tl reveal">
+          <span class="mono tl__date">Jan 2025</span>
+          <div class="tl__body">
+            <h3>Road to TrackPilot: Line Follower Robot Workshop</h3>
+            <p class="tl__org">Robotic Society of RUET</p>
+            <p>My first robotics workshop: microcontrollers, LFR circuit design, programming, debugging, kinematics and control.</p>
+            <button class="link mono" type="button" data-cert="assets/certs/lfr-trackpilot.jpg">view certificate →</button>
+          </div>
+        </li>
+        <li class="tl tl--club reveal">
+          <span class="mono tl__date">present</span>
+          <div class="tl__body">
+            <h3>Active Member, RUET Cyber Security Club</h3>
+            <p class="tl__org">Rajshahi University of Engineering &amp; Technology</p>
+            <p>Practising CTF challenges and learning offensive and defensive security with the club.</p>
+          </div>
+        </li>
+        <li class="tl tl--edu reveal">
+          <span class="mono tl__date">now</span>
+          <div class="tl__body">
+            <h3>B.Sc. in Computer Science &amp; Engineering</h3>
+            <p class="tl__org">Rajshahi University of Engineering &amp; Technology (RUET)</p>
+            <p>Junior, 3rd year 1st semester.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===================== SKILLS ===================== -->
+    <section class="section" id="skills">
+      <h2 class="section__label mono reveal"><span>~/</span>skills</h2>
+      <div class="skills">
+        <div class="skillset reveal"><h3 class="mono">languages</h3><ul class="tags"><li>C</li><li>C++</li><li>Python</li><li>Java <em>(basic)</em></li></ul></div>
+        <div class="skillset reveal"><h3 class="mono">embedded &amp; robotics</h3><ul class="tags"><li>Arduino</li><li>Embedded C</li><li>PWM servo control</li><li>Sensor interfacing</li></ul></div>
+        <div class="skillset reveal"><h3 class="mono">web</h3><ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>MongoDB</li></ul></div>
+        <div class="skillset reveal"><h3 class="mono">security · ctf</h3><ul class="tags"><li>Web exploitation</li><li>Binary exploitation</li><li>Cryptography</li><li>Forensics</li></ul></div>
+        <div class="skillset reveal"><h3 class="mono">spoken</h3><ul class="tags"><li>Bangla <em>(native)</em></li><li>English <em>(fluent)</em></li></ul></div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="section contact" id="contact">
+      <h2 class="section__label mono reveal"><span>~/</span>contact</h2>
+      <p class="contact__line reveal">Let's build something <em class="diamond-text">across disciplines.</em></p>
+      <ul class="contact__links reveal">
+        <li><a href="mailto:9903sff@gmail.com"><span class="mono">email</span>9903sff@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/samiha-farhat-fiza-8b6a92341/" target="_blank" rel="noopener"><span class="mono">linkedin</span>samiha-farhat-fiza</a></li>
+        <li><a href="https://github.com/SFFpanda" target="_blank" rel="noopener"><span class="mono">github</span>SFFpanda</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    <span><span class="gem gem--sm" aria-hidden="true"></span> Samiha Farhat Fiza · <span id="year">2026</span></span>
+    <a href="#top">back to top ↑</a>
+  </footer>
+
+  <!-- Lightbox for certificates and video -->
+  <dialog class="lightbox" id="lightbox" aria-label="Preview">
+    <button class="lightbox__close mono" type="button" aria-label="Close">close ✕</button>
+    <div class="lightbox__content" id="lightbox-content"></div>
+  </dialog>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
