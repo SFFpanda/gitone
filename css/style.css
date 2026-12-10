@@ -190,6 +190,13 @@ em { font-style: italic; }
 .trophy__num sup { font-size: .35em; vertical-align: super; font-style: italic; }
 .trophy__meta { color: var(--gold); margin-bottom: 10px; }
 .trophy h3 { font: 500 clamp(1.6rem, 3vw, 2.2rem)/1.2 var(--serif); margin-bottom: 14px; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 22px 0 18px; background: rgba(201,169,110,.18); border: 1px solid rgba(201,169,110,.18); border-radius: 10px; overflow: hidden; }
+.stats div { background: rgba(10,11,14,.92); padding: 14px 16px; }
+.stats dt { color: var(--muted); font-size: .68rem; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 4px; }
+.stats dd { margin: 0; font: 500 1.7rem/1 var(--serif); color: var(--diamond); }
+.stats dd small { font-size: .55em; color: var(--gold); }
+.trophy__quote { font: italic 400 1.15rem/1.45 var(--serif); color: var(--text); border-left: 1px solid var(--gold); padding-left: 14px; margin: 0; }
+.tl--ctf::before { border-color: var(--gold); }
 
 /* ---------- tags ---------- */
 .tags { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -314,6 +321,8 @@ em { font-style: italic; }
   .grid, .interests { grid-template-columns: 1fr; }
   .trophy { grid-template-columns: 1fr; text-align: center; }
   .trophy .tags { justify-content: center; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: left; }
+  .trophy__quote { text-align: left; }
   .timeline::before { left: 4px; }
   .tl { grid-template-columns: 1fr; padding-left: 30px; }
   .tl::before { left: 0; }
