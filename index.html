@@ -166,22 +166,14 @@
         </article>
 
         <article class="project reveal">
-          <div class="project__art" aria-hidden="true">
-            <svg viewBox="0 0 320 180">
-              <path d="M20 140C80 140 70 40 140 40s60 100 120 100 40-60 40-60" class="a-track"/>
-              <path id="lfrpath" d="M20 140C80 140 70 40 140 40s60 100 120 100 40-60 40-60" fill="none" stroke="none"/>
-              <g class="a-bot">
-                <rect x="-12" y="-9" width="24" height="18" rx="3"/>
-                <circle cx="-7" cy="-11" r="2.5"/><circle cx="7" cy="-11" r="2.5"/>
-                <circle cx="-7" cy="11" r="2.5"/><circle cx="7" cy="11" r="2.5"/>
-                <animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#lfrpath"/></animateMotion>
-              </g>
-            </svg>
+          <div class="project__media project__media--card">
+            <video class="project__video" src="assets/video/lfr-loop.mp4" poster="assets/video/lfr-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Our line follower robot following the track"></video>
+            <button class="play mono" type="button" data-video="assets/video/lfr-run.mp4">▶ watch the full run</button>
           </div>
           <div class="project__body">
             <p class="mono project__meta">robotics · team build · Road to TrackPilot, Jan 2025</p>
             <h3>Line Follower Robot</h3>
-            <p>Our team built a line-following robot from scratch, taking it from circuit design to programming, testing and the final run, while learning microcontrollers, robot kinematics and control systems.</p>
+            <p>Our team built a line-following robot from scratch, taking it from circuit design to programming, testing and a full run on the competition track, while learning microcontrollers, robot kinematics and control systems.</p>
             <ul class="tags"><li>Microcontrollers</li><li>Sensors</li><li>Control systems</li><li>Debugging</li></ul>
           </div>
         </article>

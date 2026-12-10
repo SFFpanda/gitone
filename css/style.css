@@ -115,7 +115,8 @@ em { font-style: italic; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 0 rgba(79,209,197,.6); animation: pulse 2.4s infinite; }
 @keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(79,209,197,0); } 100% { box-shadow: 0 0 0 0 rgba(79,209,197,0); } }
 .hero__name { font: 400 clamp(3.3rem, 9vw, 7.2rem)/0.95 var(--serif); letter-spacing: -0.01em; display: grid; margin-bottom: 26px; }
-.hero__name span:last-child { font-style: italic; padding-left: clamp(0px, 4vw, 56px); }
+.hero__name { font-style: italic; }
+.hero__name span:last-child { padding-left: clamp(0px, 4vw, 56px); }
 .hero__tag { font: 400 clamp(1.15rem, 2.2vw, 1.45rem)/1.4 var(--serif); color: var(--text); margin-bottom: 14px; }
 .hero__typed { color: var(--muted); font-size: .88rem; margin-bottom: 38px; min-height: 1.6em; }
 .prompt { color: var(--gold); margin-right: 6px; }
@@ -214,6 +215,8 @@ em { font-style: italic; }
 .project--feature .project__body { padding: clamp(26px, 4vw, 44px); align-self: center; }
 .project--feature h3 { font-size: clamp(1.7rem, 3vw, 2.2rem); }
 .project__media { position: relative; background: #000; min-height: 300px; }
+.project__media--card { min-height: 0; aspect-ratio: 16/9; border-bottom: 1px solid var(--line); overflow: hidden; }
+.project__media--card .play { left: 12px; bottom: 12px; padding: 7px 12px; font-size: .72rem; }
 .project__video { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) contrast(1.05); }
 .play {
   position: absolute; left: 16px; bottom: 16px; cursor: pointer;

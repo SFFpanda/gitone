@@ -228,11 +228,12 @@
     const KINDS = [
       'star', 'star', 'star', 'star', 'star', 'star', 'bit', 'bit', 'bit',
       'hex', 'cell', 'helix',                                   // biology
-      'lock', 'shield', 'glider', 'key', 'print', 'bug', 'txt', // cybersecurity
-      'brace', 'node', 'chip', 'tree', 'branch', 'txt',         // computer science
-      'gear', 'arm', 'bot', 'servo'                             // robotics
+      'lock', 'shield', 'glider', 'key', 'print', 'keyhole',    // cybersecurity
+      'terminal', 'net', 'wifi', 'txt', 'txt',
+      'chip', 'chip', 'cpu', 'cpu', 'brace', 'node', 'tree', 'branch', 'txt', // computer science
+      'gear', 'gear', 'arm', 'bot', 'servo'                     // robotics
     ];
-    const TEXTS = ['>_', 'flag{ }', '</>', 'λ', '0x7F', '#!', 'sudo', '&&', '0xDEAD', 'ssh', '∑'];
+    const TEXTS = ['>_', 'flag{ }', '</>', 'λ', '0x7F', '#!', 'sudo', '&&', 'ssh', 'nmap', 'root#', 'XOR', 'AES-256', 'RSA', '****', '0xFF'];
 
     const build = () => {
       seed = 7;
@@ -301,16 +302,40 @@
         case 'print':             // fingerprint arcs
           for (let k = 1; k <= 4; k++) { g.moveTo(Math.cos(3.6) * s * k * 0.25, Math.sin(3.6) * s * k * 0.3); g.ellipse(0, 0, s * k * 0.25, s * k * 0.3, 0, 3.6, 3.6 + 4.6); }
           break;
-        case 'bug':
-          g.ellipse(0, s * 0.1, s * 0.42, s * 0.6, 0, 0, Math.PI * 2); g.moveTo(s * 0.25, -s * 0.55); g.arc(0, -s * 0.55, s * 0.25, 0, Math.PI * 2);
-          [-0.15, 0.2, 0.5].forEach(y => { g.moveTo(-s * 0.42, y * s); g.lineTo(-s * 0.85, y * s - s * 0.15); g.moveTo(s * 0.42, y * s); g.lineTo(s * 0.85, y * s - s * 0.15); });
-          g.moveTo(0, -s * 0.45); g.lineTo(0, s * 0.7); break;
         case 'chip':
           g.rect(-s * 0.55, -s * 0.55, s * 1.1, s * 1.1); g.rect(-s * 0.22, -s * 0.22, s * 0.44, s * 0.44);
           [-0.3, 0, 0.3].forEach(k => {
             g.moveTo(k * s, -s * 0.55); g.lineTo(k * s, -s * 0.85); g.moveTo(k * s, s * 0.55); g.lineTo(k * s, s * 0.85);
             g.moveTo(-s * 0.55, k * s); g.lineTo(-s * 0.85, k * s); g.moveTo(s * 0.55, k * s); g.lineTo(s * 0.85, k * s);
           }); break;
+        case 'cpu': {             // processor: package, die and dense pins
+          g.rect(-s * 0.75, -s * 0.75, s * 1.5, s * 1.5);
+          g.rect(-s * 0.38, -s * 0.38, s * 0.76, s * 0.76);
+          g.moveTo(-s * 0.38, -s * 0.15); g.lineTo(-s * 0.1, -s * 0.15); g.lineTo(-s * 0.1, s * 0.1); // tiny trace on the die
+          for (let k = -0.6; k <= 0.61; k += 0.2) {
+            g.moveTo(k * s, -s * 0.75); g.lineTo(k * s, -s); g.moveTo(k * s, s * 0.75); g.lineTo(k * s, s);
+            g.moveTo(-s * 0.75, k * s); g.lineTo(-s, k * s); g.moveTo(s * 0.75, k * s); g.lineTo(s, k * s);
+          }
+          g.stroke(); g.beginPath(); g.arc(-s * 0.58, -s * 0.58, s * 0.06, 0, Math.PI * 2); g.fill(); return; // pin-1 dot
+        }
+        case 'terminal':          // window with a prompt
+          g.rect(-s, -s * 0.7, s * 2, s * 1.4); g.moveTo(-s, -s * 0.38); g.lineTo(s, -s * 0.38);
+          g.moveTo(-s * 0.7, -s * 0.05); g.lineTo(-s * 0.4, s * 0.17); g.lineTo(-s * 0.7, s * 0.39);
+          g.moveTo(-s * 0.25, s * 0.39); g.lineTo(s * 0.25, s * 0.39); break;
+        case 'keyhole':
+          g.arc(0, 0, s * 0.85, 0, Math.PI * 2); g.stroke(); g.beginPath();
+          g.arc(0, -s * 0.18, s * 0.22, 0, Math.PI * 2); g.moveTo(-s * 0.12, 0); g.lineTo(-s * 0.2, s * 0.45); g.lineTo(s * 0.2, s * 0.45); g.lineTo(s * 0.12, 0);
+          g.fill(); return;
+        case 'net': {             // small network graph
+          const pts = [[0, -0.8], [-0.8, 0.1], [0.75, -0.1], [-0.2, 0.8], [0.6, 0.75]];
+          [[0, 1], [0, 2], [1, 3], [2, 3], [2, 4], [3, 4]].forEach(([a, b]) => { g.moveTo(pts[a][0] * s, pts[a][1] * s); g.lineTo(pts[b][0] * s, pts[b][1] * s); });
+          g.stroke(); g.beginPath();
+          pts.forEach(([x, y]) => { g.moveTo(x * s + s * 0.15, y * s); g.arc(x * s, y * s, s * 0.15, 0, Math.PI * 2); });
+          g.fill(); return;
+        }
+        case 'wifi':
+          [0.35, 0.65, 0.95].forEach(r => { g.moveTo(Math.cos(-2.4) * r * s, Math.sin(-2.4) * r * s + s * 0.45); g.arc(0, s * 0.45, r * s, -2.4, -0.74); });
+          g.stroke(); g.beginPath(); g.arc(0, s * 0.45, s * 0.09, 0, Math.PI * 2); g.fill(); return;
         case 'tree': {            // small binary tree
           const pts = [[0, -0.8], [-0.6, 0], [0.6, 0], [-0.9, 0.8], [-0.3, 0.8], [0.9, 0.8]];
           [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5]].forEach(([a, b]) => { g.moveTo(pts[a][0] * s, pts[a][1] * s); g.lineTo(pts[b][0] * s, pts[b][1] * s); });
