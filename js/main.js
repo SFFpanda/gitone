@@ -2,6 +2,25 @@
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- gold sparkle: a four-point glint with a bright core and soft glow ---------- */
+  const sparkle = (c, r, a) => {
+    if (a <= 0.01) return;
+    c.save();
+    c.shadowColor = `rgba(240,205,140,${Math.min(1, a)})`; c.shadowBlur = r * 3;
+    c.fillStyle = `rgba(226,192,128,${Math.min(1, a)})`;
+    c.beginPath();
+    c.moveTo(0, -r * 2); c.quadraticCurveTo(0, 0, r * 2, 0); c.quadraticCurveTo(0, 0, 0, r * 2);
+    c.quadraticCurveTo(0, 0, -r * 2, 0); c.quadraticCurveTo(0, 0, 0, -r * 2); c.fill();
+    c.shadowBlur = 0;
+    c.fillStyle = `rgba(255,248,230,${Math.min(1, a * 1.1)})`;           // white-hot core
+    c.beginPath(); c.arc(0, 0, Math.max(0.6, r * 0.28), 0, Math.PI * 2); c.fill();
+    if (r > 3.2) {                                                        // thin flare on the bigger ones
+      c.strokeStyle = `rgba(240,210,150,${a * 0.45})`; c.lineWidth = 0.6;
+      c.beginPath(); c.moveTo(-r * 4, 0); c.lineTo(r * 4, 0); c.moveTo(0, -r * 4); c.lineTo(0, r * 4); c.stroke();
+    }
+    c.restore();
+  };
+
   /* ---------- year ---------- */
   document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -66,7 +85,7 @@
     let tiltTarget = 0, tilt = 0;
     const bits = Array.from({ length: 400 }, () => (Math.random() > 0.5 ? '1' : '0'));
 
-    const SILVER = [232, 236, 241], TEAL = [79, 209, 197], GOLD = [201, 169, 110];
+    const SILVER = [232, 236, 241], TEAL = [79, 209, 197], GOLD = [222, 186, 120];
     const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
     // base pairs: each rung is two coloured halves that meet in the middle (like A–T / G–C)
     const PAIRS = [[TEAL, SILVER], [SILVER, TEAL], [GOLD, SILVER], [SILVER, GOLD], [SILVER, SILVER]];
@@ -123,7 +142,11 @@
       };
       strand(A, 0); strand(B, 200);
       for (let k = 0; k < A.length; k += every) {
-        items.push({ z: (A[k].z + B[k].z) / 2 - 0.02, kind: 'rung', a: A[k], b: B[k], pair: PAIRS[pairOf[(k / every) % pairOf.length]] });
+        const pi = pairOf[(k / every) % pairOf.length];
+        items.push({ z: (A[k].z + B[k].z) / 2 - 0.02, kind: 'rung', a: A[k], b: B[k], pair: PAIRS[pi] });
+        // gold bases get a glint where they meet their strand
+        if (pi === 2) items.push({ z: A[k].z + 0.03, kind: 'glint', p: A[k], ph: k * 1.7 });
+        if (pi === 3) items.push({ z: B[k].z + 0.03, kind: 'glint', p: B[k], ph: k * 1.7 });
       }
       items.sort((m, n) => m.z - n.z);
 
@@ -145,10 +168,22 @@
           const mx = (a.x + b.x) / 2, my = a.y;
           const al = (0.2 + depth * 0.45) * f;
           ctx.lineWidth = 1 + depth * 1.6;
-          ctx.strokeStyle = rgba(pair[0], al);
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mx - 1.5, my); ctx.stroke();
-          ctx.strokeStyle = rgba(pair[1], al);
-          ctx.beginPath(); ctx.moveTo(mx + 1.5, my); ctx.lineTo(b.x, b.y); ctx.stroke();
+          const half = (c, x0, x1) => {
+            const gold = c === GOLD;
+            if (gold) { ctx.shadowColor = rgba(GOLD, 0.8 * f); ctx.shadowBlur = 6 + depth * 6; ctx.lineWidth = 1.4 + depth * 1.8; }
+            ctx.strokeStyle = rgba(c, gold ? Math.min(1, al * 1.9) : al);
+            ctx.beginPath(); ctx.moveTo(x0, my); ctx.lineTo(x1, my); ctx.stroke();
+            if (gold) { ctx.shadowBlur = 0; ctx.lineWidth = 1 + depth * 1.6; }
+          };
+          half(pair[0], a.x, mx - 1.5);
+          half(pair[1], mx + 1.5, b.x);
+        } else if (it.kind === 'glint') {
+          // slow pulse with brief bright flashes
+          const p = it.p, w = (Math.sin(t * 9 + it.ph) + 1) / 2;
+          const a = (0.25 + 0.75 * Math.pow(w, 4)) * p.fade * (0.45 + depth * 0.55);
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(0.38);
+          sparkle(ctx, 2.2 + depth * 2.2 + Math.pow(w, 4) * 1.6, a);
+          ctx.restore();
         } else {
           // binary "nucleotides" riding on the backbone
           const p = it.p, f = p.fade;
@@ -159,7 +194,8 @@
           ctx.translate(p.x, p.y); ctx.scale(s, s);
           ctx.lineWidth = 4; ctx.strokeStyle = rgba([7, 8, 10], 0.9 * f);   // dark halo keeps digits legible
           ctx.strokeText(it.ch, 0, 0);
-          ctx.fillStyle = rgba(accent, (0.15 + depth * 0.8) * f);
+          if (accent === GOLD) { ctx.shadowColor = rgba(GOLD, 0.9 * f); ctx.shadowBlur = 8; }
+          ctx.fillStyle = rgba(accent, (0.15 + depth * 0.8) * f * (accent === GOLD ? 1.25 : 1));
           ctx.fillText(it.ch, 0, 0);
           ctx.restore();
         }
@@ -188,7 +224,7 @@
     // seeded random so the layout is the same on every visit
     let seed = 7;
     const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    const KINDS = ['star', 'star', 'star', 'star', 'bit', 'bit', 'bit', 'bit', 'hex', 'cell', 'helix', 'lock', 'shield', 'node', 'brace'];
+    const KINDS = ['star', 'star', 'star', 'star', 'star', 'star', 'bit', 'bit', 'bit', 'bit', 'hex', 'cell', 'helix', 'lock', 'shield', 'node', 'brace'];
 
     const build = () => {
       seed = 7;
@@ -197,7 +233,7 @@
         const kind = KINDS[Math.floor(rnd() * KINDS.length)];
         return {
           kind, x: rnd() * W, y: rnd() * H,
-          s: kind === 'star' ? 2 + rnd() * 3.5 : 9 + rnd() * 6,
+          s: kind === 'star' ? 1.6 + Math.pow(rnd(), 2) * 3.6 : 9 + rnd() * 6,
           depth: 0.15 + rnd() * 0.5,                 // parallax strength
           phase: rnd() * Math.PI * 2, speed: 0.4 + rnd() * 0.8,
           rot: (rnd() - 0.5) * 0.6, ch: rnd() > 0.5 ? '1' : '0',
@@ -218,12 +254,7 @@
       g.strokeStyle = col(it.tint, a); g.fillStyle = col(it.tint, a); g.lineWidth = 1.1;
       g.beginPath();
       switch (it.kind) {
-        case 'star': {            // four-point sparkle, like a cut-diamond glint
-          g.fillStyle = `rgba(201,169,110,${a * 3.2})`;
-          if (s > 4.6) { g.shadowColor = 'rgba(201,169,110,.5)'; g.shadowBlur = 8; }
-          g.moveTo(0, -s * 2); g.quadraticCurveTo(0, 0, s * 2, 0); g.quadraticCurveTo(0, 0, 0, s * 2);
-          g.quadraticCurveTo(0, 0, -s * 2, 0); g.quadraticCurveTo(0, 0, 0, -s * 2); g.fill(); return;
-        }
+        case 'star': sparkle(g, s, a); return;
         case 'bit': g.font = `500 ${s + 3}px "JetBrains Mono", monospace`; g.fillText(it.ch, 0, 0); return;
         case 'brace': g.font = `400 ${s + 2}px "JetBrains Mono", monospace`; g.fillText('{ }', 0, 0); return;
         case 'hex':               // benzene-style ring with one bond
@@ -261,9 +292,17 @@
         let y = (it.y - sy * it.depth) % (H + 40); if (y < -20) y += H + 40;
         const x = it.x + Math.sin(time * 0.15 * it.speed + it.phase) * 6;
         const twinkle = 0.55 + 0.45 * Math.sin(time * it.speed + it.phase);
-        const base = it.kind === 'star' ? 0.1 : it.kind === 'bit' || it.kind === 'brace' ? 0.11 : 0.13;
-        g.save(); g.translate(x, y); g.rotate(it.rot);
-        glyph(it, base * (it.kind === 'star' ? twinkle : 0.7 + twinkle * 0.3));
+        g.save(); g.translate(x, y);
+        if (it.kind === 'star') {
+          // soft glow most of the time, with an occasional bright flash
+          const w = (Math.sin(time * it.speed * 1.3 + it.phase) + 1) / 2;
+          const flash = Math.pow(w, 6);
+          sparkle(g, it.s * (0.85 + flash * 0.45), 0.22 + 0.2 * w + 0.5 * flash);
+          g.restore(); continue;
+        }
+        g.rotate(it.rot);
+        const base = it.kind === 'bit' || it.kind === 'brace' ? 0.11 : 0.13;
+        glyph(it, base * (0.7 + twinkle * 0.3));
         g.restore();
       }
     };
