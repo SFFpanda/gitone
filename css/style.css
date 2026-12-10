@@ -107,7 +107,7 @@ em { font-style: italic; }
   padding: 120px clamp(20px, 6vw, 80px) 80px;
   max-width: 1320px; margin: 0 auto;
 }
-.hero__helix { position: absolute; top: 0; right: 0; width: min(58%, 720px); height: 100%; opacity: .95; }
+.hero__helix { position: absolute; top: 0; right: 0; width: min(58%, 720px); height: 100%; opacity: .95; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 88%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 88%, transparent 100%); }
 .hero__inner { position: relative; z-index: 1; max-width: 640px; }
 .kicker { color: var(--muted); display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 0 rgba(79,209,197,.6); animation: pulse 2.4s infinite; }

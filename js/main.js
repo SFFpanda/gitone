@@ -58,13 +58,22 @@
     setTimeout(tick, 2200);
   }
 
-  /* ---------- DNA helix made of binary ---------- */
+  /* ---------- DNA double helix (backbones of binary, paired bases) ---------- */
   const canvas = document.getElementById('helix');
   if (canvas) {
     const ctx = canvas.getContext('2d');
     let W = 0, H = 0, dpr = 1, t = 0;
     let tiltTarget = 0, tilt = 0;
     const bits = Array.from({ length: 400 }, () => (Math.random() > 0.5 ? '1' : '0'));
+
+    const SILVER = [232, 236, 241], TEAL = [79, 209, 197], GOLD = [201, 169, 110];
+    const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+    // base pairs: each rung is two coloured halves that meet in the middle (like A–T / G–C)
+    const PAIRS = [[TEAL, SILVER], [SILVER, TEAL], [GOLD, SILVER], [SILVER, GOLD], [SILVER, SILVER]];
+    const pairOf = Array.from({ length: 400 }, () => {
+      const r = Math.random();
+      return r < 0.22 ? 0 : r < 0.44 ? 1 : r < 0.56 ? 2 : r < 0.68 ? 3 : 4;
+    });
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -78,56 +87,82 @@
       tiltTarget = (e.clientX / window.innerWidth - 0.5) * 0.25;
     }, { passive: true });
 
-    const SILVER = [232, 236, 241], TEAL = [79, 209, 197], GOLD = [201, 169, 110];
-    const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
-
     const draw = () => {
       ctx.clearRect(0, 0, W, H);
       tilt += (tiltTarget - tilt) * 0.05;
 
-      const cx = W * 0.55, cy = H * 0.5;
-      const R = Math.min(W * 0.2, 120);
-      const step = 15;
-      const len = H * 1.25;
-      const twist = 0.032;
-      const angleBase = -0.38 + tilt;  // diagonal lean
+      const R = Math.max(50, Math.min(W * 0.16, 104));  // helix radius
+      const pitch = R * 2 * 1.75;           // one full turn; real B-DNA is ~1.7× as long as it is wide
+      const twist = (Math.PI * 2) / pitch;
+      const dy = 5;                         // backbone sampling (smooth curves)
+      const every = Math.max(2, Math.round(pitch / 10.5 / dy)); // ~10.5 base pairs per turn
+      const len = H * 1.35;
+      const groove = Math.PI * 0.72;        // strands offset < 180° → major & minor grooves
 
       ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(angleBase);
-      ctx.font = '500 12px "JetBrains Mono", monospace';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.translate(W * 0.55, H * 0.5);
+      ctx.rotate(-0.2 + tilt);             // diagonal lean, follows the mouse a little
 
-      let i = 0;
-      for (let y = -len / 2; y <= len / 2; y += step, i++) {
+      // 1. sample both strands
+      const A = [], B = [];
+      for (let y = -len / 2, i = 0; y <= len / 2; y += dy, i++) {
         const a = y * twist + t;
-        const xA = Math.sin(a) * R, zA = Math.cos(a);
-        const xB = Math.sin(a + Math.PI) * R, zB = -zA;
-        const fade = 1 - Math.pow(Math.abs(y) / (len / 2), 2);
+        const fade = Math.max(0, 1 - Math.pow(Math.abs(y) / (len / 2), 2.2));
+        A.push({ x: Math.sin(a) * R, z: Math.cos(a), y, fade, i });
+        B.push({ x: Math.sin(a + groove) * R, z: Math.cos(a + groove), y, fade, i });
+      }
 
-        // base-pair rung
-        if (i % 2 === 0) {
-          const accent = i % 12 === 0 ? TEAL : i % 18 === 6 ? GOLD : SILVER;
-          const ra = (accent === SILVER ? 0.2 : 0.5) * fade;
-          const g = ctx.createLinearGradient(xA, y, xB, y);
-          g.addColorStop(0, rgba(accent, ra * (0.5 + zA * 0.5 + 0.2)));
-          g.addColorStop(1, rgba(accent, ra * (0.5 + zB * 0.5 + 0.2)));
-          ctx.strokeStyle = g; ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(xA, y); ctx.lineTo(xB, y); ctx.stroke();
+      // 2. collect everything as depth-sorted items so the near side draws over the far side
+      const items = [];
+      const strand = (P, off) => {
+        for (let k = 0; k < P.length - 1; k++) {
+          const p = P[k], q = P[k + 1];
+          items.push({ z: (p.z + q.z) / 2, kind: 'seg', p, q });
+          if (k % every === 0) items.push({ z: p.z + 0.01, kind: 'bit', p, ch: bits[(p.i + off) % bits.length], off });
         }
+      };
+      strand(A, 0); strand(B, 200);
+      for (let k = 0; k < A.length; k += every) {
+        items.push({ z: (A[k].z + B[k].z) / 2 - 0.02, kind: 'rung', a: A[k], b: B[k], pair: PAIRS[pairOf[(k / every) % pairOf.length]] });
+      }
+      items.sort((m, n) => m.z - n.z);
 
-        // strands: binary glyphs, size & brightness by depth
-        [[xA, zA, 0], [xB, zB, 200]].forEach(([x, z, off]) => {
-          const depth = (z + 1) / 2;               // 0 back … 1 front
-          const alpha = (0.12 + depth * 0.78) * fade;
-          const col = (i + off / 10) % 23 === 0 ? TEAL : (i + off / 10) % 31 === 0 ? GOLD : SILVER;
-          ctx.fillStyle = rgba(col, alpha);
+      // 3. paint
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.lineCap = 'round';
+      for (const it of items) {
+        const depth = (it.z + 1) / 2;       // 0 = back … 1 = front
+        if (it.kind === 'seg') {
+          // sugar-phosphate backbone: thicker and brighter in front
+          const f = it.p.fade;
+          ctx.strokeStyle = rgba(SILVER, (0.22 + depth * 0.5) * f);
+          ctx.lineWidth = 0.8 + depth * 2.2;
+          ctx.beginPath(); ctx.moveTo(it.p.x, it.p.y); ctx.lineTo(it.q.x, it.q.y); ctx.stroke();
+        } else if (it.kind === 'rung') {
+          // base pair: two halves, small nodes where each base meets its backbone
+          const { a, b, pair } = it, f = a.fade;
+          const mx = (a.x + b.x) / 2, my = a.y;
+          const al = (0.2 + depth * 0.45) * f;
+          ctx.lineWidth = 1 + depth * 1.6;
+          ctx.strokeStyle = rgba(pair[0], al);
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mx - 1.5, my); ctx.stroke();
+          ctx.strokeStyle = rgba(pair[1], al);
+          ctx.beginPath(); ctx.moveTo(mx + 1.5, my); ctx.lineTo(b.x, b.y); ctx.stroke();
+        } else {
+          // binary "nucleotides" riding on the backbone
+          const p = it.p, f = p.fade;
+          const n = p.i / every + it.off / 10;
+          const accent = n % 13 === 0 ? TEAL : n % 17 === 0 ? GOLD : SILVER;
+          const s = 0.65 + depth * 0.6;
           ctx.save();
-          ctx.translate(x, y);
-          ctx.scale(0.7 + depth * 0.55, 0.7 + depth * 0.55);
-          ctx.fillText(bits[(i + off) % bits.length], 0, 0);
+          ctx.translate(p.x, p.y); ctx.scale(s, s);
+          ctx.lineWidth = 4; ctx.strokeStyle = rgba([7, 8, 10], 0.9 * f);   // dark halo keeps digits legible
+          ctx.strokeText(it.ch, 0, 0);
+          ctx.fillStyle = rgba(accent, (0.15 + depth * 0.8) * f);
+          ctx.fillText(it.ch, 0, 0);
           ctx.restore();
-        });
+        }
       }
       ctx.restore();
 
