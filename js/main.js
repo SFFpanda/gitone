@@ -24,6 +24,13 @@
   /* ---------- year ---------- */
   document.getElementById('year').textContent = new Date().getFullYear();
 
+  /* ---------- back to top (the nav is fixed, so scroll the window itself) ---------- */
+  document.querySelectorAll('a[href="#top"]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    if (location.hash) history.replaceState(null, '', location.pathname);
+  }));
+
   /* ---------- nav: background on scroll + active section ---------- */
   const nav = document.querySelector('.nav');
   const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 30);
@@ -61,7 +68,7 @@
   });
 
   /* ---------- typed interests ---------- */
-  const words = ['cybersecurity', 'robotics', 'research', 'computational biology', 'binary exploitation', 'embedded systems'];
+  const words = ['cybersecurity', 'robotics', 'machine learning', 'research', 'computational biology', 'data science', 'binary exploitation', 'embedded systems'];
   const typed = document.getElementById('typed');
   if (!reduceMotion && typed) {
     let w = 0, c = words[0].length, deleting = true;
@@ -231,7 +238,8 @@
       'lock', 'shield', 'glider', 'key', 'print', 'keyhole',    // cybersecurity
       'terminal', 'net', 'wifi', 'txt', 'txt',
       'chip', 'chip', 'cpu', 'cpu', 'brace', 'node', 'tree', 'branch', 'txt', // computer science
-      'gear', 'gear', 'arm', 'bot', 'servo'                     // robotics
+      'gear', 'gear', 'arm', 'bot', 'servo',                    // robotics
+      'nn', 'nn', 'plot'                                        // machine learning
     ];
     const TEXTS = ['>_', 'flag{ }', '</>', 'λ', '0x7F', '#!', 'sudo', '&&', 'ssh', 'nmap', 'root#', 'XOR', 'AES-256', 'RSA', '****', '0xFF'];
 
@@ -336,6 +344,18 @@
         case 'wifi':
           [0.35, 0.65, 0.95].forEach(r => { g.moveTo(Math.cos(-2.4) * r * s, Math.sin(-2.4) * r * s + s * 0.45); g.arc(0, s * 0.45, r * s, -2.4, -0.74); });
           g.stroke(); g.beginPath(); g.arc(0, s * 0.45, s * 0.09, 0, Math.PI * 2); g.fill(); return;
+        case 'nn': {              // tiny neural network: 2 → 3 → 1
+          const L = [[[-0.9, -0.4], [-0.9, 0.4]], [[0, -0.7], [0, 0], [0, 0.7]], [[0.9, 0]]];
+          for (let l = 0; l < 2; l++) L[l].forEach(([x1, y1]) => L[l + 1].forEach(([x2, y2]) => { g.moveTo(x1 * s, y1 * s); g.lineTo(x2 * s, y2 * s); }));
+          g.globalAlpha = 0.6; g.stroke(); g.globalAlpha = 1; g.beginPath();
+          L.flat().forEach(([x, y]) => { g.moveTo(x * s + s * 0.15, y * s); g.arc(x * s, y * s, s * 0.15, 0, Math.PI * 2); });
+          g.fill(); return;
+        }
+        case 'plot':              // scatter with a fitted trend line
+          g.moveTo(-s, -s); g.lineTo(-s, s); g.lineTo(s, s);
+          g.moveTo(-s * 0.8, s * 0.65); g.lineTo(s * 0.9, -s * 0.75); g.stroke(); g.beginPath();
+          [[-0.6, 0.3], [-0.35, 0.55], [-0.1, 0.05], [0.15, 0.1], [0.4, -0.45], [0.65, -0.3]].forEach(([x, y]) => { g.moveTo(x * s + s * 0.09, y * s); g.arc(x * s, y * s, s * 0.09, 0, Math.PI * 2); });
+          g.fill(); return;
         case 'tree': {            // small binary tree
           const pts = [[0, -0.8], [-0.6, 0], [0.6, 0], [-0.9, 0.8], [-0.3, 0.8], [0.9, 0.8]];
           [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5]].forEach(([a, b]) => { g.moveTo(pts[a][0] * s, pts[a][1] * s); g.lineTo(pts[b][0] * s, pts[b][1] * s); });
