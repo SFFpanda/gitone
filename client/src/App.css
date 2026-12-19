@@ -21,3 +21,19 @@ main { flex: 1; }
 .topbar nav .soon { color: var(--mute); cursor: default; }
 
 .sitefoot { background: var(--surface); padding: 20px max(5vw, 16px); font-size: 13px; color: var(--mute); }
+
+.topbar nav .account { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
+@media (max-width: 620px) { .topbar nav .account { margin-left: 0; } }
+
+.topbar nav a.joinlink {
+  background: var(--red); color: var(--on-accent); font-weight: 600;
+}
+.topbar nav a.joinlink:hover { filter: brightness(1.06); }
+.topbar nav a.joinlink.active { background: var(--red); color: var(--on-accent); }
+
+.signout {
+  padding: 8px 12px; border-radius: 8px; font-size: 15px;
+  border: 1px solid var(--line); background: transparent; color: var(--mute);
+  font-family: var(--body); cursor: pointer;
+}
+.signout:hover { background: var(--surface); color: var(--ink); }

@@ -1,0 +1,90 @@
+.authpage { display: flex; justify-content: center; background: var(--surface); min-height: 70vh; }
+.authcard {
+  width: 100%;
+  max-width: 430px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  align-self: flex-start;
+}
+.authcard h1 { font-size: 30px; margin-bottom: 8px; }
+.authcard .sub { font-size: 15px; margin-bottom: 20px; }
+.authcard label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 14px; }
+.authcard input { display: block; width: 100%; margin-top: 5px; }
+.authcard small { display: block; font-weight: 400; color: var(--mute); font-size: 12px; margin-top: 4px; }
+.authcard .wide { width: 100%; margin-top: 6px; }
+.authcard .swap { font-size: 14px; margin-top: 14px; text-align: center; color: var(--mute); }
+
+.roles { border: 0; padding: 0; margin: 0 0 16px; }
+.roles legend { font-size: 14px; font-weight: 500; padding: 0; margin-bottom: 6px; }
+.roles button { margin-right: 8px; }
+
+.formerror {
+  background: var(--red-bg);
+  color: var(--red);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+.formnote {
+  background: var(--blue-bg);
+  color: var(--blue);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+/* ---- Dashboard and shared-experiment extras ---- */
+
+.rolechip {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  text-transform: capitalize;
+  letter-spacing: 0.02em;
+}
+
+.crumb { font-size: 14px; margin-bottom: 6px; }
+
+.dashstats {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  margin-top: 16px;
+}
+
+.dashstats > div {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: var(--surface);
+}
+
+.dashstats span { display: block; font-size: 14px; color: var(--mute); }
+.dashstats b { display: block; font-size: 30px; font-family: var(--display); line-height: 1.15; }
+.dashstats small { display: block; font-size: 13px; color: var(--mute); }
+
+.paramtable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 15px;
+}
+
+.paramtable th,
+.paramtable td {
+  text-align: left;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.paramtable th { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--mute); }
+.paramtable td:last-child { font-variant-numeric: tabular-nums; }
+
+.band.surface h1 + .sub { margin-top: 10px; }

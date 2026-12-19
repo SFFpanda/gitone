@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import LiveChart, { type Series } from '../../components/LiveChart';
+import { takePreload } from '../../api/preload';
+import SaveExperiment from '../../components/SaveExperiment';
 import ParamSlider from '../../components/ParamSlider';
 import PlayControls from '../../components/PlayControls';
 import {
@@ -29,6 +31,15 @@ function slice(r: HHResult, upto: number): HHResult {
 export default function ActionPotentialSim() {
   const [p, setP] = useState<HHParams>(standard);
   const [presetId, setPresetId] = useState('normal');
+
+  // A shared link leaves its settings behind for us to pick up.
+  useEffect(() => {
+    const shared = takePreload('action-potential');
+    if (shared) {
+      setP(shared as unknown as HHParams);
+      setPresetId('custom');
+    }
+  }, []);
   const [showGates, setShowGates] = useState(true);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
@@ -146,6 +157,15 @@ export default function ActionPotentialSim() {
           <ParamSlider label="Potassium blocked" value={p.kBlock * 100} min={0} max={100} step={5} unit="%" hint="TEA. Widens the spike" onChange={(v) => set('kBlock', v / 100)} />
           <ParamSlider label="Temperature" value={p.temp} min={0} max={25} step={0.5} unit="°C" normal={[5, 20]} hint="Warmer gates move faster" onChange={(v) => set('temp', v)} />
           <ParamSlider label="Simulated time" value={p.duration} min={20} max={120} step={10} unit="ms" onChange={(v) => set('duration', v)} />
+
+          <SaveExperiment
+            simulatorId="action-potential"
+            params={p as unknown as Record<string, number | string | boolean>}
+            onLoad={(loaded) => {
+              setP(loaded as unknown as HHParams);
+              setPresetId('custom');
+            }}
+          />
         </section>
 
         <section className="stage">

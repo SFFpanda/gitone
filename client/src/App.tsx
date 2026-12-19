@@ -1,5 +1,9 @@
-import { HashRouter, Link, NavLink, Route, Routes } from 'react-router-dom';
+import { HashRouter, Link, NavLink, Route, Routes, useNavigate } from 'react-router-dom';
+import { AuthProvider, useAuth } from './auth/AuthContext';
+import Dashboard from './pages/Dashboard';
 import Home from './pages/Home';
+import SharedExperimentPage from './pages/SharedExperiment';
+import SignIn from './pages/SignIn';
 import Simulators from './pages/Simulators';
 import ActionPotentialSim from './simulators/actionPotential/ActionPotentialSim';
 import CardiacSim from './simulators/cardiac/CardiacSim';
@@ -7,6 +11,37 @@ import GlucoseSim from './simulators/glucose/GlucoseSim';
 import OxygenSim from './simulators/oxygen/OxygenSim';
 import PharmacokineticsSim from './simulators/pharmacokinetics/PharmacokineticsSim';
 import './App.css';
+
+function AccountMenu() {
+  const { user, loading, signOut } = useAuth();
+  const navigate = useNavigate();
+
+  if (loading) return <span className="account"><span className="soon">…</span></span>;
+
+  if (!user) {
+    return (
+      <span className="account">
+        <NavLink to="/signin">Sign in</NavLink>
+        <NavLink to="/signup" className="joinlink">Join</NavLink>
+      </span>
+    );
+  }
+
+  return (
+    <span className="account">
+      <NavLink to="/dashboard">{user.name.split(' ')[0]}</NavLink>
+      <button
+        className="signout"
+        onClick={() => {
+          signOut();
+          navigate('/');
+        }}
+      >
+        Sign out
+      </button>
+    </span>
+  );
+}
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
@@ -24,6 +59,7 @@ function Shell({ children }: { children: React.ReactNode }) {
           <span className="soon" title="Planned">Patient</span>
           <span className="soon" title="Planned">Learn</span>
           <span className="soon" title="Planned">Classroom</span>
+          <AccountMenu />
         </nav>
       </header>
 
@@ -43,19 +79,25 @@ function Shell({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   return (
-    <HashRouter>
-      <Shell>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/simulators" element={<Simulators />} />
-          <Route path="/simulators/pharmacokinetics" element={<PharmacokineticsSim />} />
-          <Route path="/simulators/action-potential" element={<ActionPotentialSim />} />
-          <Route path="/simulators/cardiac-cycle" element={<CardiacSim />} />
-          <Route path="/simulators/oxygen-curve" element={<OxygenSim />} />
-          <Route path="/simulators/glucose-insulin" element={<GlucoseSim />} />
-          <Route path="*" element={<Home />} />
-        </Routes>
-      </Shell>
-    </HashRouter>
+    <AuthProvider>
+      <HashRouter>
+        <Shell>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/simulators" element={<Simulators />} />
+            <Route path="/simulators/pharmacokinetics" element={<PharmacokineticsSim />} />
+            <Route path="/simulators/action-potential" element={<ActionPotentialSim />} />
+            <Route path="/simulators/cardiac-cycle" element={<CardiacSim />} />
+            <Route path="/simulators/oxygen-curve" element={<OxygenSim />} />
+            <Route path="/simulators/glucose-insulin" element={<GlucoseSim />} />
+            <Route path="/signin" element={<SignIn mode="signin" />} />
+            <Route path="/signup" element={<SignIn mode="signup" />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/shared/:shareId" element={<SharedExperimentPage />} />
+            <Route path="*" element={<Home />} />
+          </Routes>
+        </Shell>
+      </HashRouter>
+    </AuthProvider>
   );
 }

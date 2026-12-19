@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import LiveChart, { type Series } from '../../components/LiveChart';
+import { takePreload } from '../../api/preload';
+import SaveExperiment from '../../components/SaveExperiment';
 import ParamSlider from '../../components/ParamSlider';
 import PlayControls from '../../components/PlayControls';
 import {
@@ -18,6 +20,15 @@ const COLORS = { main: 'var(--red)', compare: 'var(--blue)' };
 export default function PharmacokineticsSim() {
   const [p, setP] = useState<PKParams>(standard);
   const [presetId, setPresetId] = useState('normal');
+
+  // A shared link leaves its settings behind for us to pick up.
+  useEffect(() => {
+    const shared = takePreload('pharmacokinetics');
+    if (shared) {
+      setP(shared as unknown as PKParams);
+      setPresetId('custom');
+    }
+  }, []);
   const [compare, setCompare] = useState(false);
   const [showMath, setShowMath] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -141,6 +152,15 @@ export default function PharmacokineticsSim() {
           <ParamSlider label="Lower limit" value={p.windowMin} min={1} max={30} step={1} unit="mg/L" onChange={(v) => set('windowMin', Math.min(v, p.windowMax - 1))} />
           <ParamSlider label="Upper limit" value={p.windowMax} min={2} max={60} step={1} unit="mg/L" onChange={(v) => set('windowMax', Math.max(v, p.windowMin + 1))} />
           <ParamSlider label="Simulated time" value={p.duration} min={24} max={168} step={12} unit="h" onChange={(v) => set('duration', v)} />
+
+          <SaveExperiment
+            simulatorId="pharmacokinetics"
+            params={p as unknown as Record<string, number | string | boolean>}
+            onLoad={(loaded) => {
+              setP(loaded as unknown as PKParams);
+              setPresetId('custom');
+            }}
+          />
         </section>
 
         <section className="stage">

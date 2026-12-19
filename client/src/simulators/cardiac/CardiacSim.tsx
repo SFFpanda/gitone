@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import LiveChart, { type Series } from '../../components/LiveChart';
+import { takePreload } from '../../api/preload';
+import SaveExperiment from '../../components/SaveExperiment';
 import ParamSlider from '../../components/ParamSlider';
 import PlayControls from '../../components/PlayControls';
 import {
@@ -18,6 +20,15 @@ import './cardiac.css';
 export default function CardiacSim() {
   const [p, setP] = useState<CardiacParams>(standard);
   const [presetId, setPresetId] = useState('normal');
+
+  // A shared link leaves its settings behind for us to pick up.
+  useEffect(() => {
+    const shared = takePreload('cardiac-cycle');
+    if (shared) {
+      setP(shared as unknown as CardiacParams);
+      setPresetId('custom');
+    }
+  }, []);
   const [compare, setCompare] = useState(false);
   const [playing, setPlaying] = useState(true);
   const [speed, setSpeed] = useState(1);
@@ -124,6 +135,15 @@ export default function CardiacSim() {
           <h3>Valves</h3>
           <ParamSlider label="Aortic valve resistance" value={p.aorticValve * 1000} min={1} max={200} step={1} unit="×10⁻³" hint="Raise for aortic stenosis" onChange={(v) => set('aorticValve', v / 1000)} />
           <ParamSlider label="Mitral valve resistance" value={p.mitralValve * 1000} min={1} max={200} step={1} unit="×10⁻³" hint="Raise for mitral stenosis" onChange={(v) => set('mitralValve', v / 1000)} />
+
+          <SaveExperiment
+            simulatorId="cardiac-cycle"
+            params={p as unknown as Record<string, number | string | boolean>}
+            onLoad={(loaded) => {
+              setP(loaded as unknown as CardiacParams);
+              setPresetId('custom');
+            }}
+          />
         </section>
 
         <section className="stage">

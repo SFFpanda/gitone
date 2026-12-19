@@ -1,5 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import LiveChart, { type Series } from '../../components/LiveChart';
+import { takePreload } from '../../api/preload';
+import SaveExperiment from '../../components/SaveExperiment';
 import ParamSlider from '../../components/ParamSlider';
 import {
   HILL_N,
@@ -18,6 +20,15 @@ import './oxygen.css';
 export default function OxygenSim() {
   const [p, setP] = useState<OxygenParams>(standard);
   const [presetId, setPresetId] = useState('normal');
+
+  // A shared link leaves its settings behind for us to pick up.
+  useEffect(() => {
+    const shared = takePreload('oxygen-curve');
+    if (shared) {
+      setP(shared as unknown as OxygenParams);
+      setPresetId('custom');
+    }
+  }, []);
   const [compare, setCompare] = useState(true);
   const [showContent, setShowContent] = useState(false);
 
@@ -93,6 +104,15 @@ export default function OxygenSim() {
           <h3>The air</h3>
           <ParamSlider label="Inspired oxygen" value={p.fio2 * 100} min={10} max={100} step={1} unit="%" normal={[20, 22]} hint="21% is room air" onChange={(v) => set('fio2', v / 100)} />
           <ParamSlider label="Barometric pressure" value={p.barometric} min={250} max={790} step={10} unit="mmHg" normal={[700, 780]} hint="760 at sea level, about 400 at 5000 m" onChange={(v) => set('barometric', v)} />
+
+          <SaveExperiment
+            simulatorId="oxygen-curve"
+            params={p as unknown as Record<string, number | string | boolean>}
+            onLoad={(loaded) => {
+              setP(loaded as unknown as OxygenParams);
+              setPresetId('custom');
+            }}
+          />
         </section>
 
         <section className="stage">

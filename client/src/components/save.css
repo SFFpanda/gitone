@@ -1,0 +1,39 @@
+.savebox {
+  margin-top: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 4px 16px 4px;
+}
+.savebox.signedout { padding: 14px 16px; background: var(--surface); border-color: transparent; font-size: 14px; }
+.savebox.signedout p { margin: 0; }
+
+.savetoggle {
+  border: 0;
+  background: none;
+  padding: 12px 0;
+  font-weight: 600;
+  width: 100%;
+  text-align: left;
+}
+.savetoggle:hover { color: var(--blue); }
+.savebody { padding-bottom: 14px; }
+.savebody label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+
+.saverow { display: flex; gap: 8px; flex-wrap: wrap; }
+.saverow input { flex: 1 1 220px; }
+
+.savelist { list-style: none; margin: 14px 0 0; padding: 0; }
+.savelist li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.savelist b { display: block; font-size: 15px; }
+.savelist small { color: var(--mute); font-size: 12px; }
+.saveactions { display: flex; gap: 6px; flex-wrap: wrap; }
+.saveactions button { min-height: 36px; padding: 6px 10px; font-size: 14px; }
+.empty { font-size: 14px; margin-top: 12px; }

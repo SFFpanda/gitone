@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import LiveChart, { type Series } from '../../components/LiveChart';
+import { takePreload } from '../../api/preload';
+import SaveExperiment from '../../components/SaveExperiment';
 import ParamSlider from '../../components/ParamSlider';
 import PlayControls from '../../components/PlayControls';
 import {
@@ -20,6 +22,15 @@ import './glucose.css';
 export default function GlucoseSim() {
   const [p, setP] = useState<GlucoseParams>(standard);
   const [presetId, setPresetId] = useState('healthy');
+
+  // A shared link leaves its settings behind for us to pick up.
+  useEffect(() => {
+    const shared = takePreload('glucose-insulin');
+    if (shared) {
+      setP(shared as unknown as GlucoseParams);
+      setPresetId('custom');
+    }
+  }, []);
   const [showInsulin, setShowInsulin] = useState(true);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
@@ -135,6 +146,15 @@ export default function GlucoseSim() {
           <ParamSlider label="Dose" value={p.insulinDose} min={0} max={25} step={1} unit="units" hint="Rapid-acting. Zero for none" onChange={(v) => set('insulinDose', v)} />
           <ParamSlider label="Injected at" value={p.insulinTime} min={0} max={120} step={5} unit="min" hint="Try giving it before the meal" onChange={(v) => set('insulinTime', v)} />
           <ParamSlider label="Simulated time" value={p.duration} min={120} max={600} step={30} unit="min" onChange={(v) => set('duration', v)} />
+
+          <SaveExperiment
+            simulatorId="glucose-insulin"
+            params={p as unknown as Record<string, number | string | boolean>}
+            onLoad={(loaded) => {
+              setP(loaded as unknown as GlucoseParams);
+              setPresetId('custom');
+            }}
+          />
         </section>
 
         <section className="stage">
