@@ -1,0 +1,23 @@
+.shell { display: flex; flex-direction: column; min-height: 100%; }
+main { flex: 1; }
+
+.topbar {
+  display: flex; align-items: center; gap: 10px 24px; flex-wrap: wrap;
+  padding: 12px max(5vw, 16px);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  position: sticky; top: 0; z-index: 5;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 700 20px/1 var(--display); color: var(--ink); text-decoration: none;
+}
+.topbar nav { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+.topbar nav a, .topbar nav .soon {
+  padding: 8px 12px; border-radius: 8px; text-decoration: none; color: var(--ink); font-size: 15px;
+}
+.topbar nav a:hover { background: var(--surface); }
+.topbar nav a.active { background: var(--blue-bg); color: var(--blue); font-weight: 600; }
+.topbar nav .soon { color: var(--mute); cursor: default; }
+
+.sitefoot { background: var(--surface); padding: 20px max(5vw, 16px); font-size: 13px; color: var(--mute); }

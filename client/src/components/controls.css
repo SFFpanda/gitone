@@ -1,0 +1,14 @@
+.pslider { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.pslider label { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 14px; }
+.pslider output { font-family: var(--mono); font-weight: 600; font-size: 15px; }
+.pslider output i { font-style: normal; font-weight: 400; color: var(--mute); font-size: 13px; }
+.pslider output.flag { color: var(--red); }
+.pslider small { display: block; color: var(--mute); font-size: 12px; margin-top: 2px; }
+.pslider input[type='range'] { width: 100%; margin: 8px 0 0; accent-color: var(--blue); min-height: 24px; }
+
+.segmented { display: flex; gap: 6px; flex-wrap: wrap; }
+.segmented button { min-height: 40px; }
+
+.playbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.playbar .spacer { flex: 1 1 auto; }
+.playbar label { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--mute); }

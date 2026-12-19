@@ -1,0 +1,12 @@
+.chart { width: 100%; }
+.chart svg { display: block; touch-action: pan-y; }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .axis { stroke: var(--ink); stroke-width: 1; }
+.chart .tick { fill: var(--mute); font-size: 12px; font-family: var(--body); }
+.chart .axislabel { fill: var(--mute); font-size: 13px; font-family: var(--body); }
+.chart .bandlabel { fill: var(--mute); font-size: 12px; font-family: var(--body); }
+.chart .marker { stroke: var(--red); stroke-width: 2; }
+.chart .readout { fill: var(--ink); font-size: 13px; font-weight: 600; font-family: var(--mono); }
+.chart .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; margin-top: 6px; }
+.chart .legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: 4px; margin-right: 6px; }
+.chartcap { font-size: 13px; color: var(--mute); margin-top: 6px; }

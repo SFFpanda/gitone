@@ -1,0 +1,102 @@
+/* PhysioLab design tokens. Swap the hex values here to rebrand the whole app. */
+:root {
+  color-scheme: light dark;
+
+  /* Ground and ink */
+  --bg: light-dark(#ffffff, #0f1217);
+  --surface: light-dark(#f3f6fa, #171c25);
+  --ink: light-dark(#10131a, #e8eaf0);
+  --mute: light-dark(#545b6b, #a3a9b8);
+  --line: light-dark(#d9dee7, #2a313d);
+
+  /* Brand: arterial red, venous blue */
+  --red: light-dark(#c1121f, #ff5a63);
+  --blue: light-dark(#0b4f8a, #6fb0f0);
+  --red-bg: light-dark(#fbe9ea, #2a1518);
+  --blue-bg: light-dark(#e7f0f9, #13202f);
+
+  /* Status */
+  --ok: light-dark(#176c3a, #4fcf86);
+  --warn: light-dark(#8a5a07, #e8b44a);
+  --on-accent: light-dark(#ffffff, #0f1217);
+
+  /* Type */
+  --display: Literata, Georgia, 'Times New Roman', serif;
+  --body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Space and shape */
+  --gap: 16px;
+  --radius: 10px;
+  --maxw: 1240px;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+html, body, #root { height: 100%; }
+html { scroll-padding-top: 72px; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 var(--body);
+  overflow-x: clip;
+}
+
+h1, h2, h3 { font-family: var(--display); line-height: 1.08; margin: 0; }
+h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 700; }
+h2 { font-size: clamp(24px, 3.2vw, 34px); font-weight: 600; }
+h3 { font-size: 19px; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--blue); }
+
+.band {
+  padding-block: clamp(24px, 4vw, 52px);
+  padding-left: max(5vw, 16px);
+  padding-right: max(5vw, 16px);
+}
+.wrap { max-width: var(--maxw); margin: 0 auto; }
+.scroll { overflow-x: auto; }
+.mute { color: var(--mute); }
+.sub { color: var(--mute); max-width: 66ch; }
+
+/* Controls */
+button, input, select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  cursor: pointer;
+}
+button:hover { border-color: var(--blue); color: var(--blue); }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+button.primary {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+button.primary:hover { filter: brightness(1.08); color: var(--on-accent); }
+button[aria-pressed='true'] { background: var(--blue-bg); border-color: var(--blue); color: var(--blue); }
+select, input[type='text'], input[type='number'] {
+  min-height: 40px;
+  font-size: 16px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
