@@ -1,8 +1,4 @@
-/* =========================================================
-   Samiha Farhat Fiza — portfolio
-   Theme: "black diamond" — near-black, silver, champagne gold, teal
-   Change colours here and the whole site follows.
-   ========================================================= */
+/* black diamond theme */
 :root {
   --bg: #07080a;
   --surface: #0e1014;
@@ -36,7 +32,7 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
-/* faint diamond-lattice texture behind everything */
+/* lattice bg */
 body::before {
   content: "";
   position: fixed; inset: 0; z-index: -1; pointer-events: none;
@@ -46,7 +42,7 @@ body::before {
     repeating-linear-gradient(45deg, transparent 0 46px, rgba(232, 236, 241, 0.018) 46px 47px),
     repeating-linear-gradient(-45deg, transparent 0 46px, rgba(232, 236, 241, 0.018) 46px 47px);
 }
-/* ambient layer: tiny stars, bits and field icons drifting behind the page */
+/* ambient canvas */
 .ambient { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 img, video { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -61,7 +57,7 @@ em { font-style: italic; }
 .skip { position: absolute; left: -999px; top: 8px; background: var(--diamond); color: var(--bg); padding: 8px 12px; z-index: 100; }
 .skip:focus { left: 8px; }
 
-/* ---------- gem / diamond text ---------- */
+/* gem / diamond text */
 .gem {
   display: inline-block; width: 10px; height: 10px; transform: rotate(45deg);
   border: 1.5px solid var(--gold);
@@ -80,7 +76,7 @@ em { font-style: italic; }
 }
 @keyframes shimmer { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 
-/* ---------- nav ---------- */
+/* nav */
 .nav {
   position: fixed; inset: 0 0 auto 0; z-index: 50;
   display: flex; align-items: center; justify-content: space-between;
@@ -102,7 +98,7 @@ em { font-style: italic; }
 .nav__links a:hover, .nav__links a.is-active { color: var(--diamond); }
 .nav__links a:hover::after, .nav__links a.is-active::after { right: 0; }
 
-/* ---------- hero ---------- */
+/* hero */
 .hero {
   position: relative; min-height: 100svh;
   display: grid; align-items: center;
@@ -136,13 +132,13 @@ em { font-style: italic; }
 .btn--solid { background: var(--diamond); color: var(--bg); border-color: var(--diamond); }
 .btn--solid:hover { background: transparent; color: var(--diamond); border-color: var(--gold); }
 
-/* ---------- sections ---------- */
+/* sections */
 .section { max-width: var(--max); margin: 0 auto; padding: clamp(80px, 12vw, 140px) clamp(20px, 5vw, 40px) 0; }
 .section__label { display: flex; align-items: center; gap: 14px; color: var(--diamond); font-size: .85rem; font-weight: 400; margin-bottom: 48px; }
 .section__label span { color: var(--gold); }
 .section__label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line-strong), transparent); }
 
-/* ---------- about ---------- */
+/* about */
 .about { display: grid; grid-template-columns: 260px 1fr; gap: clamp(32px, 6vw, 72px); align-items: center; }
 .about__avatar { margin: 0; justify-self: center; }
 .facet {
@@ -168,7 +164,7 @@ em { font-style: italic; }
 .interest h3 { font: 500 1.3rem var(--serif); margin-bottom: 6px; }
 .interest p { font-size: .88rem; color: var(--muted); margin: 0; }
 
-/* ---------- trophy (CTF) ---------- */
+/* trophy */
 .trophy {
   display: grid; grid-template-columns: auto 1fr; gap: clamp(24px, 5vw, 60px); align-items: center;
   padding: clamp(28px, 5vw, 52px); border-radius: var(--radius);
@@ -178,7 +174,7 @@ em { font-style: italic; }
     linear-gradient(180deg, var(--surface), var(--bg));
   position: relative; overflow: hidden;
 }
-.trophy::after { /* moving glint */
+.trophy::after {
   content: ""; position: absolute; inset: -50% auto -50% -30%; width: 30%;
   background: linear-gradient(90deg, transparent, rgba(255,255,255,.05), transparent);
   transform: rotate(20deg); animation: glint 7s ease-in-out infinite;
@@ -203,12 +199,12 @@ em { font-style: italic; }
 .trophy__quote { font: italic 400 1.15rem/1.45 var(--serif); color: var(--text); border-left: 1px solid var(--gold); padding-left: 14px; margin: 0; }
 .tl--ctf::before { border-color: var(--gold); }
 
-/* ---------- tags ---------- */
+/* tags */
 .tags { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .tags li { font: 400 .74rem var(--mono); padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--text); background: rgba(232,236,241,.02); }
 .tags li em { color: var(--muted); font-style: normal; }
 
-/* ---------- projects ---------- */
+/* projects */
 .project {
   border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
   background: var(--surface); display: flex; flex-direction: column;
@@ -253,7 +249,7 @@ em { font-style: italic; }
 .link { background: none; border: 0; padding: 0; cursor: pointer; color: var(--teal); text-decoration: none; display: inline-block; margin-top: 14px; transition: color .3s, transform .3s; }
 .link:hover { color: var(--diamond); transform: translateX(3px); }
 
-/* ---------- timeline ---------- */
+/* timeline */
 .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
 .timeline::before { content: ""; position: absolute; left: 120px; top: 6px; bottom: 6px; width: 1px; background: linear-gradient(var(--gold), var(--line-strong) 30%, var(--teal)); }
 .tl { display: grid; grid-template-columns: 120px 1fr; gap: 0 44px; padding-bottom: 42px; position: relative; }
@@ -267,7 +263,7 @@ em { font-style: italic; }
 .tl__body p:not(.tl__org) { font-size: .93rem; color: var(--text); margin-bottom: 0; }
 .tl .link { margin-top: 8px; }
 
-/* ---------- skills ---------- */
+/* skills */
 .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .skillset { padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .skillset h3 { color: var(--gold); font-size: .74rem; text-transform: uppercase; letter-spacing: .18em; font-weight: 400; }
@@ -275,7 +271,7 @@ em { font-style: italic; }
 .skillset .tags li { transition: border-color .3s, color .3s; }
 .skillset .tags li:hover { border-color: var(--teal); color: var(--teal); }
 
-/* ---------- contact ---------- */
+/* contact */
 .contact { padding-bottom: 60px; }
 .contact__line { font: 400 clamp(2.2rem, 6vw, 4.4rem)/1.1 var(--serif); color: var(--diamond); max-width: 14ch; margin-bottom: 40px; }
 .contact__links { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
@@ -287,18 +283,18 @@ em { font-style: italic; }
 .footer a { color: var(--muted); text-decoration: none; }
 .footer a:hover { color: var(--teal); }
 
-/* ---------- lightbox ---------- */
+/* lightbox */
 .lightbox { border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); padding: 16px; max-width: min(92vw, 1000px); max-height: 92vh; color: var(--text); }
 .lightbox::backdrop { background: rgba(3, 4, 6, .86); backdrop-filter: blur(6px); }
 .lightbox__close { display: block; margin-left: auto; margin-bottom: 10px; background: none; border: 1px solid var(--line-strong); color: var(--diamond); padding: 6px 12px; border-radius: 999px; cursor: pointer; }
 .lightbox__close:hover { border-color: var(--teal); color: var(--teal); }
 .lightbox__content img, .lightbox__content video { max-height: 78vh; width: auto; margin: 0 auto; border-radius: 8px; }
 
-/* ---------- reveal on scroll ---------- */
+/* reveal on scroll */
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .reveal.is-in { opacity: 1; transform: none; }
 
-/* ---------- responsive ---------- */
+/* responsive */
 @media (max-width: 960px) {
   .skills { grid-template-columns: 1fr 1fr; }
   .interests { grid-template-columns: repeat(6, minmax(0, 1fr)); }

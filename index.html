@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Samiha Farhat Fiza — Portfolio</title>
-  <meta name="claude:search" content="A personal portfolio website for a computer science student, with a dark black-and-silver theme, gold and teal accents, and an animated DNA helix made of binary digits. Visitors scroll through an about section, a CTF achievement, robotics and web projects, a workshop timeline with certificate pop-ups, skills and contact links. Also called a personal site, CV page or resume website.">
   <meta name="description" content="Samiha Farhat Fiza — CSE undergraduate at RUET exploring cybersecurity, robotics and computational biology.">
   <meta name="theme-color" content="#07080a">
   <meta property="og:title" content="Samiha Farhat Fiza — Portfolio">
@@ -20,7 +19,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <canvas class="ambient" id="ambient" aria-hidden="true"></canvas>
 
-  <!-- ===================== NAV ===================== -->
+  <!-- nav -->
   <header class="nav">
     <a class="nav__brand" href="#top" aria-label="Back to top">
       <span class="gem" aria-hidden="true"></span><span>SFF</span>
@@ -39,7 +38,7 @@
   </header>
 
   <main id="main">
-    <!-- ===================== HERO ===================== -->
+    <!-- hero -->
     <section class="hero">
       <canvas class="hero__helix" id="helix" aria-hidden="true"></canvas>
       <div class="hero__inner">
@@ -61,12 +60,11 @@
       <a class="hero__scroll mono" href="#about">scroll <span aria-hidden="true">↓</span></a>
     </section>
 
-    <!-- ===================== ABOUT ===================== -->
+    <!-- about -->
     <section class="section" id="about">
       <h2 class="section__label mono reveal"><span>~/</span>about</h2>
       <div class="about">
         <figure class="about__avatar reveal">
-          <!-- To change your photo: replace assets/img/avatar.jpg (square image works best). The panda is kept as assets/img/avatar-panda.jpg -->
           <div class="facet"><img src="assets/img/avatar.jpg" alt="Portrait of Samiha Farhat Fiza" width="400" height="400"></div>
         </figure>
         <div class="about__text reveal">
@@ -105,7 +103,7 @@
       </ul>
     </section>
 
-    <!-- ===================== ACHIEVEMENTS ===================== -->
+    <!-- achievements -->
     <section class="section" id="achievements">
       <h2 class="section__label mono reveal"><span>~/</span>achievements</h2>
       <article class="trophy reveal">
@@ -141,7 +139,7 @@
       </article>
     </section>
 
-    <!-- ===================== PROJECTS ===================== -->
+    <!-- projects -->
     <section class="section" id="projects">
       <h2 class="section__label mono reveal"><span>~/</span>projects</h2>
 
@@ -184,7 +182,6 @@
               <li>Information desk and complaint desk for teacher–student communication</li>
             </ul>
             <ul class="tags"><li>JavaScript</li><li>MongoDB</li><li>HTML</li><li>CSS</li></ul>
-            <!-- The repo is private right now. Make it public, then uncomment the link below. -->
             <!-- <a class="link mono" href="https://github.com/echo-Zer0/TSCP" target="_blank" rel="noopener">view on GitHub →</a> -->
           </div>
         </article>
@@ -216,7 +213,7 @@
       </div>
     </section>
 
-    <!-- ===================== JOURNEY ===================== -->
+    <!-- journey -->
     <section class="section" id="journey">
       <h2 class="section__label mono reveal"><span>~/</span>journey</h2>
       <ol class="timeline">
@@ -277,13 +274,13 @@
           <div class="tl__body">
             <h3>B.Sc. in Computer Science &amp; Engineering</h3>
             <p class="tl__org">Rajshahi University of Engineering &amp; Technology (RUET)</p>
-            <p>Junior, 3rd year 1st semester.</p>
+            <p>Third year, first semester.</p>
           </div>
         </li>
       </ol>
     </section>
 
-    <!-- ===================== SKILLS ===================== -->
+    <!-- skills -->
     <section class="section" id="skills">
       <h2 class="section__label mono reveal"><span>~/</span>skills</h2>
       <div class="skills">
@@ -296,7 +293,7 @@
       </div>
     </section>
 
-    <!-- ===================== CONTACT ===================== -->
+    <!-- contact -->
     <section class="section contact" id="contact">
       <h2 class="section__label mono reveal"><span>~/</span>contact</h2>
       <p class="contact__line reveal">Let's build something <em class="diamond-text">across disciplines.</em></p>
@@ -314,9 +311,9 @@
     <a href="#top">back to top ↑</a>
   </footer>
 
-  <!-- Lightbox for certificates and video -->
+  <!-- lightbox -->
   <dialog class="lightbox" id="lightbox" aria-label="Preview">
-    <button class="lightbox__close mono" type="button" aria-label="Close">close ✕</button>
+    <button class="lightbox__close mono" type="button" aria-label="Close">✕</button>
     <div class="lightbox__content" id="lightbox-content"></div>
   </dialog>
 
