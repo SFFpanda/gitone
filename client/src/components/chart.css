@@ -10,3 +10,4 @@
 .chart .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; margin-top: 6px; }
 .chart .legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: 4px; margin-right: 6px; }
 .chartcap { font-size: 13px; color: var(--mute); margin-top: 6px; }
+.chart .rule { stroke: var(--mute); stroke-width: 1; stroke-dasharray: 4 4; }

@@ -14,7 +14,7 @@ export const simulators: SimulatorEntry[] = [
   { id: 'cardiac', name: 'Cardiac cycle', system: 'Heart and circulation', blurb: 'Animated heart with ECG, Wiggers diagram and pressure–volume loop.', model: 'Time-varying elastance', status: 'planned' },
   { id: 'baro', name: 'Blood pressure reflex', system: 'Heart and circulation', blurb: 'Hemorrhage and standing up, corrected by the baroreceptor reflex.', model: 'Feedback control loop', status: 'planned' },
   { id: 'flow', name: 'Blood flow', system: 'Heart and circulation', blurb: 'Vessel radius, viscosity and resistance against flow.', model: "Poiseuille's law", status: 'planned' },
-  { id: 'ap', name: 'Action potential', system: 'Nervous system', blurb: 'Stimulate a neuron and block sodium or potassium channels.', model: 'Hodgkin–Huxley', status: 'planned' },
+  { id: 'ap', name: 'Action potential', system: 'Nervous system', blurb: 'Stimulate a neuron and block sodium or potassium channels.', model: 'Hodgkin–Huxley', status: 'ready', path: '#/simulators/action-potential' },
   { id: 'synapse', name: 'Synapse', system: 'Nervous system', blurb: 'Transmitter release, receptor binding and the drugs that interfere.', model: 'Kinetic binding', status: 'planned' },
   { id: 'reflex', name: 'Reflex arc', system: 'Nervous system', blurb: 'Trace a knee-jerk through the spinal cord, with lesions.', model: 'Animated pathway', status: 'planned' },
   { id: 'o2', name: 'O₂ dissociation curve', system: 'Lungs', blurb: 'Shift the curve with pH, CO₂, temperature and 2,3-BPG.', model: 'Hill equation', status: 'planned' },

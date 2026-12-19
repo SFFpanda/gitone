@@ -1,6 +1,7 @@
 import { HashRouter, Link, NavLink, Route, Routes } from 'react-router-dom';
 import Home from './pages/Home';
 import Simulators from './pages/Simulators';
+import ActionPotentialSim from './simulators/actionPotential/ActionPotentialSim';
 import PharmacokineticsSim from './simulators/pharmacokinetics/PharmacokineticsSim';
 import './App.css';
 
@@ -45,6 +46,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/simulators" element={<Simulators />} />
           <Route path="/simulators/pharmacokinetics" element={<PharmacokineticsSim />} />
+          <Route path="/simulators/action-potential" element={<ActionPotentialSim />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </Shell>

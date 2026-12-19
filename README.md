@@ -15,8 +15,9 @@ Phase 0 and the first simulator are built.
 | RK4 solver and engine structure | Done, unit-tested |
 | Shared UI kit (ParamSlider, LiveChart, PlayControls) | Done |
 | Pharmacokinetics simulator | Done |
+| Action potential simulator (Hodgkin–Huxley) | Done |
 | Home page and simulator catalog | Done |
-| 14 remaining simulators | Planned |
+| 13 remaining simulators | Planned |
 | Virtual patient, Learn, Classroom, backend | Planned |
 
 ## Run it

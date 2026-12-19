@@ -24,7 +24,10 @@ interface Props {
   bands?: Band[];
   /** Vertical marker, e.g. "now" while the simulation plays. */
   marker?: number;
+  yMin?: number;
   yMax?: number;
+  /** Horizontal reference lines, e.g. the resting potential. */
+  rules?: { at: number; label: string }[];
   height?: number;
   caption?: string;
 }
@@ -35,7 +38,7 @@ const PAD = { l: 56, r: 16, t: 16, b: 40 };
  * A small dependency-free SVG line chart that redraws on resize.
  * Shared by every simulator so the graphs look alike across the app.
  */
-export default function LiveChart({ series, xLabel, yLabel, bands = [], marker, yMax, height = 300, caption }: Props) {
+export default function LiveChart({ series, xLabel, yLabel, bands = [], marker, yMin, yMax, rules = [], height = 300, caption }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(720);
   const [hover, setHover] = useState<{ x: number; y: number; vx: number; vy: number } | null>(null);
@@ -54,17 +57,19 @@ export default function LiveChart({ series, xLabel, yLabel, bands = [], marker, 
   const topData = allY.length ? Math.max(...allY) : 1;
   const bandTop = bands.length ? Math.max(...bands.map((b) => b.to)) : 0;
   const y1 = (yMax ?? Math.max(topData, bandTop) * 1.12) || 1;
+  const y0 = yMin ?? 0;
 
   const h = height;
   const px = (v: number) => PAD.l + (v / (x1 || 1)) * (w - PAD.l - PAD.r);
-  const py = (v: number) => h - PAD.b - (v / (y1 || 1)) * (h - PAD.t - PAD.b);
+  const py = (v: number) => h - PAD.b - ((v - y0) / (y1 - y0 || 1)) * (h - PAD.t - PAD.b);
 
-  const ticks = (max: number, count: number) => {
-    const raw = max / count;
+  /** Round tick values covering [lo, hi]. */
+  const ticks = (lo: number, hi: number, count: number) => {
+    const raw = (hi - lo) / count;
     const mag = 10 ** Math.floor(Math.log10(raw || 1));
     const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw) ?? mag * 10;
     const out: number[] = [];
-    for (let v = 0; v <= max + 1e-9; v += step) out.push(+v.toFixed(6));
+    for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(6));
     return out;
   };
 
@@ -107,17 +112,24 @@ export default function LiveChart({ series, xLabel, yLabel, bands = [], marker, 
           </g>
         ))}
 
-        {ticks(y1, 5).map((v) => (
+        {ticks(y0, y1, 5).map((v) => (
           <g key={v}>
             <line x1={PAD.l} x2={w - PAD.r} y1={py(v)} y2={py(v)} className="grid" />
             <text x={PAD.l - 8} y={py(v) + 4} textAnchor="end" className="tick">{v}</text>
           </g>
         ))}
-        {ticks(x1, 6).map((v) => (
+        {ticks(0, x1, 6).map((v) => (
           <text key={v} x={px(v)} y={h - PAD.b + 18} textAnchor="middle" className="tick">{v}</text>
         ))}
 
-        <line x1={PAD.l} x2={w - PAD.r} y1={h - PAD.b} y2={h - PAD.b} className="axis" />
+        {rules.map((r) => (
+          <g key={r.label}>
+            <line x1={PAD.l} x2={w - PAD.r} y1={py(r.at)} y2={py(r.at)} className="rule" />
+            <text x={w - PAD.r - 6} y={py(r.at) - 5} textAnchor="end" className="bandlabel">{r.label}</text>
+          </g>
+        ))}
+
+        <line x1={PAD.l} x2={w - PAD.r} y1={py(Math.max(y0, Math.min(0, y1)))} y2={py(Math.max(y0, Math.min(0, y1)))} className="axis" />
         <line x1={PAD.l} x2={PAD.l} y1={PAD.t} y2={h - PAD.b} className="axis" />
         <text x={(w + PAD.l) / 2} y={h - 6} textAnchor="middle" className="axislabel">{xLabel}</text>
         <text x={14} y={(h - PAD.b + PAD.t) / 2} textAnchor="middle" className="axislabel" transform={`rotate(-90 14 ${(h - PAD.b + PAD.t) / 2})`}>{yLabel}</text>
