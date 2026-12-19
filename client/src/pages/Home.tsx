@@ -25,6 +25,7 @@ export default function Home() {
             </p>
             <div className="cta">
               <a className="btn primary" href="#/simulators/pharmacokinetics">Open a simulator</a>
+              <a className="btn" href="#/patient">Take a patient case</a>
               <a className="btn" href="#/simulators">See all 15</a>
             </div>
             <dl className="figs">

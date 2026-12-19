@@ -8,7 +8,7 @@ for a one-page visual overview.
 
 ## Status
 
-Phase 0, the first five simulators and the accounts layer are built.
+Phase 0, the first five simulators, the accounts layer and the virtual patient are built.
 
 | Part | State |
 |---|---|
@@ -22,8 +22,9 @@ Phase 0, the first five simulators and the accounts layer are built.
 | Home page and simulator catalog | Done |
 | API server: accounts, saved experiments, sharing | Done, 23 API tests |
 | Sign in / sign up / dashboard / shared-link viewer | Done |
+| Virtual patient: coupled model, 5 cases, monitor, debrief | Done, 64 engine tests |
 | 10 remaining simulators | Planned |
-| Virtual patient, Learn, Classroom | Planned |
+| Learn, Classroom | Planned |
 
 ## Run it
 
@@ -86,6 +87,48 @@ server/src/
 
 The engine never imports React. That keeps every model unit-testable on its own, and
 lets the same model drive both a stand-alone simulator and the virtual patient later.
+
+## The virtual patient
+
+The simulators each isolate one mechanism, which is the right way to learn it.
+The virtual patient does the opposite. One body, with its systems wired to each
+other, in five timed cases: haemorrhagic shock, diabetic ketoacidosis, septic
+shock, acute severe asthma and opioid overdose.
+
+Nothing in a case is scripted. A case says what is wrong at the start and what
+keeps making it worse; everything after that is the model doing arithmetic.
+Bleeding lowers the filling pressure, which lowers the stroke volume, which
+lowers the blood pressure, which drives the baroreflex, which raises the pulse
+and squeezes the vessels, which holds the pressure up until the reflex runs out
+of reserve and it falls off a cliff. Meanwhile the tissues are short of oxygen,
+so they make lactate, which eats the bicarbonate, which drops the pH, which
+drives the breathing. Treat the bleeding and all of that reverses, in order,
+because the arithmetic reverses.
+
+That is why the treatments have honest side effects without anyone writing them
+in. Salbutamol opens the airway through the beta-2 receptor; the same receptor
+speeds the heart and pumps potassium into cells, so a student who gives six
+nebulisers finds a tachycardic patient with a potassium of 2.9. Insulin in
+ketoacidosis does the same thing, which is the single most important trap in
+that case, and the model reproduces it because plasma potassium and total body
+potassium are separate quantities in the code, as they are in a patient.
+
+Each case ends in a scored debrief: what the case was looking for and why, what
+went wrong and why, and the timeline of what was actually done.
+
+```
+client/src/engine/patient/
+  model.ts        The coupled body: circulation, gas exchange, acid-base, metabolism
+  treatments.ts   What a student can do, written as changes to the body
+  cases.ts        The five cases, their rubrics and their teaching points
+  session.ts      The clock, the orders, the labs and the scoring
+client/src/patient/
+  BedsideMonitor.tsx   Waveforms generated from the model's own numbers
+  VirtualPatient.tsx   Case picker, bedside, debrief
+```
+
+The engine imports no React, so the same code that runs the bedside could mark
+an assignment on a server.
 
 ## Accounts and saving
 

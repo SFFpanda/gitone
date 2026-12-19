@@ -39,3 +39,6 @@
 a.card.ready:hover { border-color: var(--red); }
 a.card.ready:hover h3 { color: var(--red); }
 .cards.mods .card { background: var(--surface); border-color: transparent; }
+
+/* The virtual patient is one card, not fifteen, so it gets the full row. */
+.cards .card.feature { grid-column: 1 / -1; border-left: 3px solid var(--red); }

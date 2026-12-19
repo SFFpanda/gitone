@@ -18,6 +18,23 @@ export default function Simulators() {
       </header>
 
       <div className="band wrap">
+        <section className="group">
+          <h2>Put them together</h2>
+          <div className="cards">
+            <a className="card ready feature" href="#/patient">
+              <h3>Virtual patient</h3>
+              <p>
+                One patient whose heart, lungs, kidneys and metabolism are wired to each other, in five timed
+                clinical cases with a bedside monitor, a treatment panel and a scored debrief.
+              </p>
+              <footer>
+                <span className="model">Coupled whole-body model</span>
+                <span className="tag ready">Open</span>
+              </footer>
+            </a>
+          </div>
+        </section>
+
         {systems.map((sys) => (
           <section key={sys} className="group">
             <h2>{sys}</h2>

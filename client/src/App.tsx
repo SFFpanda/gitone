@@ -2,6 +2,7 @@ import { HashRouter, Link, NavLink, Route, Routes, useNavigate } from 'react-rou
 import { AuthProvider, useAuth } from './auth/AuthContext';
 import Dashboard from './pages/Dashboard';
 import Home from './pages/Home';
+import VirtualPatient from './patient/VirtualPatient';
 import SharedExperimentPage from './pages/SharedExperiment';
 import SignIn from './pages/SignIn';
 import Simulators from './pages/Simulators';
@@ -56,7 +57,7 @@ function Shell({ children }: { children: React.ReactNode }) {
         </Link>
         <nav>
           <NavLink to="/simulators">Simulators</NavLink>
-          <span className="soon" title="Planned">Patient</span>
+          <NavLink to="/patient">Patient</NavLink>
           <span className="soon" title="Planned">Learn</span>
           <span className="soon" title="Planned">Classroom</span>
           <AccountMenu />
@@ -90,6 +91,7 @@ export default function App() {
             <Route path="/simulators/cardiac-cycle" element={<CardiacSim />} />
             <Route path="/simulators/oxygen-curve" element={<OxygenSim />} />
             <Route path="/simulators/glucose-insulin" element={<GlucoseSim />} />
+            <Route path="/patient" element={<VirtualPatient />} />
             <Route path="/signin" element={<SignIn mode="signin" />} />
             <Route path="/signup" element={<SignIn mode="signup" />} />
             <Route path="/dashboard" element={<Dashboard />} />

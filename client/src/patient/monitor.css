@@ -1,0 +1,89 @@
+/* The bedside monitor keeps its own dark palette in both themes, because a
+   real one does. Every other surface in the app follows the page theme. */
+
+.monitor {
+  --mon-bg: #06090f;
+  --mon-line: #1d2634;
+  --ecg: #45e07a;
+  --ox: #4fd8e8;
+  --resp: #e8d44a;
+  --press: #ff6b72;
+
+  background: var(--mon-bg);
+  border: 1px solid #222c3b;
+  border-radius: 12px;
+  padding: 10px 12px 12px;
+  font-family: var(--mono);
+  color: #e8eaf0;
+  overflow: hidden;
+}
+
+.mrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 128px;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--mon-line);
+  min-height: 72px;
+}
+.mrow:last-of-type { border-bottom: 0; }
+.mrow.nowave { grid-template-columns: minmax(0, 1fr) 128px; min-height: 64px; }
+
+.mtrace { min-width: 0; height: 68px; }
+.mtrace svg { width: 100%; height: 100%; display: block; }
+
+.wave { fill: none; stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.wave.ecg { stroke: var(--ecg); }
+.wave.spo2 { stroke: var(--ox); }
+.wave.resp { stroke: var(--resp); stroke-width: 1.3; }
+
+.mvalue {
+  display: grid;
+  grid-template-columns: auto;
+  justify-items: end;
+  line-height: 1;
+  padding: 4px 2px;
+  border-radius: 6px;
+}
+.mvalue .mlabel { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.72; }
+.mvalue b { font-size: 40px; font-weight: 600; font-variant-numeric: tabular-nums; margin: 2px 0; }
+.mvalue .munit { font-size: 11px; opacity: 0.72; }
+
+.mvalue.ecg { color: var(--ecg); }
+.mvalue.spo2 { color: var(--ox); }
+.mvalue.resp { color: var(--resp); }
+.mvalue.bp, .mvalue.temp { color: var(--press); }
+.mvalue.temp { color: #c9d1e0; }
+.mvalue.wide b { font-size: 32px; }
+.mvalue.wide { justify-items: start; padding-left: 4px; }
+
+.mvalue.warn { background: rgba(232, 180, 74, 0.14); }
+.mvalue.critical {
+  background: rgba(255, 90, 99, 0.2);
+  animation: monalarm 1.1s steps(1, end) infinite;
+}
+@keyframes monalarm {
+  50% { background: rgba(255, 90, 99, 0.42); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mvalue.critical { animation: none; background: rgba(255, 90, 99, 0.34); }
+}
+
+.mstrip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--mon-line);
+}
+.mstrip div { min-width: 0; }
+.mstrip dt { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #8d97a8; }
+.mstrip dd { margin: 2px 0 0; font-size: 17px; font-variant-numeric: tabular-nums; color: #dbe2ee; }
+
+@media (max-width: 620px) {
+  .mrow, .mrow.nowave { grid-template-columns: minmax(0, 1fr) 96px; min-height: 60px; }
+  .mtrace { height: 54px; }
+  .mvalue b { font-size: 30px; }
+  .mvalue.wide b { font-size: 23px; }
+}

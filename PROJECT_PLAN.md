@@ -58,6 +58,13 @@ Every simulator has parameter sliders, live animated visuals, live graphs, prese
 
 ### Module B: Virtual Patient
 
+> **Built.** Five cases, a coupled whole-body model, a bedside monitor, a
+> treatment panel, orderable labs with realistic delays and a scored debrief.
+> See the README for how the coupling works. The instructor case builder is
+> still to come; cases are currently data in `client/src/engine/patient/cases.ts`,
+> so adding one needs no new code, only a new entry.
+
+
 A single simulated patient whose systems (A1, A2, A7, A9, A10, A11, A12) are **connected**, so a change in one affects the others.
 
 - **Bedside monitor:** live HR, BP, SpO₂, RR, temperature, glucose, ECG waveform
