@@ -3,6 +3,8 @@ import Home from './pages/Home';
 import Simulators from './pages/Simulators';
 import ActionPotentialSim from './simulators/actionPotential/ActionPotentialSim';
 import CardiacSim from './simulators/cardiac/CardiacSim';
+import GlucoseSim from './simulators/glucose/GlucoseSim';
+import OxygenSim from './simulators/oxygen/OxygenSim';
 import PharmacokineticsSim from './simulators/pharmacokinetics/PharmacokineticsSim';
 import './App.css';
 
@@ -49,6 +51,8 @@ export default function App() {
           <Route path="/simulators/pharmacokinetics" element={<PharmacokineticsSim />} />
           <Route path="/simulators/action-potential" element={<ActionPotentialSim />} />
           <Route path="/simulators/cardiac-cycle" element={<CardiacSim />} />
+          <Route path="/simulators/oxygen-curve" element={<OxygenSim />} />
+          <Route path="/simulators/glucose-insulin" element={<GlucoseSim />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </Shell>

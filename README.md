@@ -8,7 +8,7 @@ for a one-page visual overview.
 
 ## Status
 
-Phase 0 and the first three simulators are built.
+Phase 0 and the first five simulators are built.
 
 | Part | State |
 |---|---|
@@ -17,8 +17,10 @@ Phase 0 and the first three simulators are built.
 | Pharmacokinetics simulator | Done |
 | Action potential simulator (Hodgkin–Huxley) | Done |
 | Cardiac cycle simulator (time-varying elastance) | Done |
+| Oxygen dissociation curve simulator (Hill equation) | Done |
+| Glucose–insulin simulator (Bergman minimal model) | Done |
 | Home page and simulator catalog | Done |
-| 12 remaining simulators | Planned |
+| 10 remaining simulators | Planned |
 | Virtual patient, Learn, Classroom, backend | Planned |
 
 ## Run it
