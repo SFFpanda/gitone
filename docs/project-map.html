@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhysioLab project map</title>
+<meta name="claude:search" content="A one-page visual overview of a web development project plan for an interactive human physiology lab. It shows the system architecture as a diagram, the fifteen organ-system simulators, the virtual patient flow, a fourteen-week roadmap, the tech stack and a team split. Styled like a scientific plate in arterial red and venous blue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mute:light-dark(#545b6b,#a3a9b8);
+--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fb0f0);
+--pale:light-dark(#f3f6fa,#171c25);--line:light-dark(#d9dee7,#2a313d);--redbg:light-dark(#fbe9ea,#2a1518);--bluebg:light-dark(#e7f0f9,#13202f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:600;margin-bottom:8px}
+h3{font-size:19px;font-weight:600}
+p{margin:0}
+.lead{font-size:18px;max-width:62ch;margin-top:14px;color:var(--ink)}
+.sub{color:var(--mute);max-width:66ch;margin-bottom:24px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:relative;z-index:2}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid var(--line)}
+nav a:hover,nav a:focus-visible{border-color:var(--blue);color:var(--blue);outline:none}
+@media(min-width:900px){nav{position:sticky;top:0}}
+.hero{background:var(--pale)}
+.figs{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:26px}
+.figs div{display:flex;flex-direction:column}
+.figs b{font:700 clamp(32px,4vw,44px)/1 Literata,Georgia,serif;color:var(--red)}
+.figs span{font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}
+figure{margin:28px 0 0}
+figure svg{display:block;width:100%;min-width:760px;height:auto;color:var(--ink)}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;max-width:70ch}
+.sys{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0 28px}
+.sys section{border-top:2px solid var(--ink);padding:14px 0 22px}
+.sys ul{list-style:none;margin:10px 0 0;padding:0}
+.sys li{padding:5px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.sys li em{font-style:normal;font-size:13px;color:var(--red);font-weight:600;white-space:nowrap}
+.sys .what{font-size:14px;color:var(--mute);margin-top:4px}
+.extras{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.extras span{background:var(--bluebg);color:var(--blue);padding:6px 12px;border-radius:999px;font-size:14px;font-weight:500}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px;counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;position:relative}
+.steps li b{display:block;font-family:Literata,Georgia,serif;font-size:17px;margin-bottom:4px}
+.steps li span{font-size:14px;color:var(--mute)}
+.steps li:last-child{background:var(--redbg);border-color:transparent}
+.cases{margin-top:18px;font-size:15px}
+.cases b{color:var(--red)}
+.road{border-left:1px solid var(--line);margin-top:8px}
+.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);align-items:center;gap:12px;padding:6px 0}
+.row .n{font-size:14px;padding-left:10px}
+.track{position:relative;height:30px;background:var(--pale);border-radius:6px}
+.bar{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--blue);color:#fff;font-size:13px;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+.bar.mvp{background:var(--red)}
+:root[data-theme=dark] .bar,:root:not([data-theme]) .bar{color:light-dark(#fff,#0f1217)}
+.weeks{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;font-size:13px;color:var(--mute)}
+.weeks div:last-child{display:grid;grid-template-columns:repeat(14,1fr);text-align:center}
+.mvpline{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--red)}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;margin-top:14px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+@media(max-width:600px){.row,.weeks{grid-template-columns:minmax(0,1fr)}.weeks div:first-child{display:none}.row{gap:4px}.row .n{padding-left:0}.road{border:0}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px}
+.stack{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.stack div{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:12px;padding:12px 14px;border-radius:8px;background:var(--pale)}
+.stack div b{font-size:14px;color:var(--blue)}
+.stack div span{font-size:15px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-top:12px}
+.team div{border:1px solid var(--line);border-radius:8px;padding:14px}
+.team b{display:block;font-family:Literata,Georgia,serif;font-size:17px}
+.team span{font-size:14px;color:var(--mute)}
+footer{background:var(--pale);font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){nav a{transition:border-color .15s,color .15s}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <h1>PhysioLab project map</h1>
+    <p class="lead">A web lab where medical and engineering students experiment with the human body: live organ-system simulators, a virtual patient to treat, guided lessons, and tools for instructors.</p>
+    <div class="figs">
+      <div><b>15</b><span>simulators</span></div>
+      <div><b>5</b><span>patient cases</span></div>
+      <div><b>6</b><span>modules</span></div>
+      <div><b>14</b><span>weeks</span></div>
+      <div><b>4</b><span>team members</span></div>
+    </div>
+
+    <div class="scroll">
+    <figure>
+      <svg viewBox="0 0 1000 640" role="img" aria-label="Architecture: students, instructors and admins use five front-end modules; a shared simulation engine runs the models for the simulators and the virtual patient; everything saves through a REST API into the database.">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--red)"/></marker>
+        </defs>
+        <g font-family="Inter,system-ui,sans-serif" font-size="13" fill="currentColor">
+
+          <!-- users -->
+          <g font-weight="600" text-anchor="middle">
+            <rect x="229" y="16" width="150" height="40" rx="20" fill="var(--bg)" stroke="currentColor"/>
+            <text x="304" y="41">Student</text>
+            <rect x="621" y="16" width="150" height="40" rx="20" fill="var(--bg)" stroke="currentColor"/>
+            <text x="696" y="41">Instructor</text>
+            <rect x="817" y="16" width="150" height="40" rx="20" fill="var(--bg)" stroke="currentColor"/>
+            <text x="892" y="41">Admin</text>
+          </g>
+          <g stroke="currentColor" fill="none" marker-end="url(#ar)">
+            <path d="M304 56 V80 H108 V126"/>
+            <path d="M304 56 V126"/>
+            <path d="M304 80 H500 V126"/>
+            <path d="M696 56 V126"/>
+            <path d="M892 56 V126"/>
+          </g>
+
+          <!-- modules -->
+          <g>
+            <rect x="20" y="130" width="176" height="150" rx="10" fill="var(--bluebg)"/>
+            <rect x="216" y="130" width="176" height="150" rx="10" fill="var(--bluebg)" stroke="var(--blue)" stroke-width="2"/>
+            <rect x="412" y="130" width="176" height="150" rx="10" fill="var(--bluebg)" stroke="var(--blue)" stroke-width="2"/>
+            <rect x="608" y="130" width="176" height="150" rx="10" fill="var(--bluebg)"/>
+            <rect x="804" y="130" width="176" height="150" rx="10" fill="var(--bluebg)"/>
+          </g>
+          <g font-family="Literata,Georgia,serif" font-size="17" font-weight="700" fill="var(--blue)">
+            <text x="36" y="160">Learn</text>
+            <text x="232" y="160">Simulators</text>
+            <text x="428" y="160">Virtual Patient</text>
+            <text x="624" y="160">Classroom</text>
+            <text x="820" y="160">Profile</text>
+          </g>
+          <g font-size="13">
+            <text x="36" y="188">Guided lessons</text><text x="36" y="210">Quizzes, sim tasks</text><text x="36" y="232">Challenges, badges</text><text x="36" y="254">Flashcards, glossary</text>
+            <text x="232" y="188">15 organ-system labs</text><text x="232" y="210">Compare mode</text><text x="232" y="232">Engineer mode</text><text x="232" y="254">Save, share, export</text>
+            <text x="428" y="188">Bedside monitor</text><text x="428" y="210">Treatments, lab tests</text><text x="428" y="232">5 clinical cases</text><text x="428" y="254">Scored debrief</text>
+            <text x="624" y="188">Classes, join codes</text><text x="624" y="210">Assignments</text><text x="624" y="232">Class analytics</text><text x="624" y="254">Case builder</text>
+            <text x="820" y="188">Accounts and roles</text><text x="820" y="210">Progress, badges</text><text x="820" y="232">Saved experiments</text><text x="820" y="254">Comments</text>
+          </g>
+          <!-- lesson -> simulator link -->
+          <g stroke="currentColor" fill="none" marker-end="url(#ar)"><path d="M196 205 H214"/></g>
+          <!-- classroom assigns -->
+          <path d="M650 130 V116 H150 V128" fill="none" stroke="currentColor" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+          <path d="M560 116 V128" fill="none" stroke="currentColor" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+          <text x="118" y="110" font-size="12" fill="var(--mute)">instructors assign work</text>
+
+          <!-- engine -->
+          <rect x="232" y="340" width="308" height="86" rx="10" fill="var(--redbg)" stroke="var(--red)" stroke-width="2"/>
+          <text x="386" y="372" text-anchor="middle" font-family="Literata,Georgia,serif" font-size="18" font-weight="700" fill="var(--red)">Simulation engine</text>
+          <text x="386" y="396" text-anchor="middle">RK4 solver + physiology models</text>
+          <text x="386" y="414" text-anchor="middle" fill="var(--mute)" font-size="12">runs in the browser, unit-tested</text>
+          <g stroke="var(--red)" stroke-width="2" fill="none" marker-end="url(#arr)">
+            <path d="M304 340 V284"/>
+            <path d="M500 340 V284"/>
+          </g>
+          <text x="402" y="318" text-anchor="middle" font-size="12" fill="var(--red)" font-weight="600">same models drive both</text>
+
+          <!-- saves to api -->
+          <g stroke="currentColor" fill="none" marker-end="url(#ar)">
+            <path d="M108 280 V476"/>
+            <path d="M570 280 V476"/>
+            <path d="M696 280 V476"/>
+            <path d="M892 280 V476"/>
+          </g>
+          <g font-size="12" fill="var(--mute)">
+            <text x="118" y="372">quiz scores,</text><text x="118" y="388">progress</text>
+            <text x="580" y="372">experiments,</text><text x="580" y="388">case attempts</text>
+            <text x="706" y="372">classes,</text><text x="706" y="388">assignments</text>
+            <text x="902" y="372">accounts,</text><text x="902" y="388">badges</text>
+          </g>
+          <rect x="20" y="480" width="960" height="54" rx="10" fill="var(--bg)" stroke="currentColor"/>
+          <text x="500" y="503" text-anchor="middle" font-family="Literata,Georgia,serif" font-size="17" font-weight="700">REST API</text>
+          <text x="500" y="523" text-anchor="middle" font-size="12" fill="var(--mute)">Node + Express, JWT auth with student / instructor / admin roles</text>
+          <path d="M500 534 V572" stroke="currentColor" fill="none" marker-end="url(#ar)"/>
+          <text x="510" y="558" font-size="12" fill="var(--mute)">stores</text>
+          <rect x="20" y="576" width="960" height="54" rx="10" fill="var(--ink)"/>
+          <text x="500" y="599" text-anchor="middle" font-family="Literata,Georgia,serif" font-size="17" font-weight="700" fill="var(--bg)">Database</text>
+          <text x="500" y="619" text-anchor="middle" font-size="12" fill="var(--bg)">users · classes · experiments · lessons · quizzes · cases · attempts · badges · flashcards · comments</text>
+        </g>
+      </svg>
+      <figcaption>How it fits together. The red engine is the heart of the project: one set of physiology models powers both the stand-alone simulators and the virtual patient, so each model is written once.</figcaption>
+    </figure>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#sims">Simulators</a><a href="#patient">Virtual patient</a><a href="#road">Roadmap</a><a href="#tech">Tech and team</a>
+</nav>
+
+<section class="band" id="sims">
+  <div class="wrap">
+    <h2>Fifteen simulators cover seven body systems</h2>
+    <p class="sub">Each lab has sliders, a live animation, live graphs, normal and disease presets, and an info panel. The three marked labs are built first.</p>
+    <div class="sys" id="sysgrid"></div>
+    <h3 style="margin-top:20px">Every simulator also gets</h3>
+    <div class="extras" id="extras"></div>
+  </div>
+</section>
+
+<section class="band hero" id="patient">
+  <div class="wrap">
+    <h2>The virtual patient links every system into one case</h2>
+    <p class="sub">A change in one organ affects the others, so students practise real clinical reasoning instead of single-variable experiments.</p>
+    <ol class="steps" id="steps"></ol>
+    <p class="cases"><b>Cases:</b> hemorrhagic shock · diabetic ketoacidosis · septic shock · asthma attack · opioid overdose. Instructors add more with the case builder.</p>
+  </div>
+</section>
+
+<section class="band" id="road">
+  <div class="wrap">
+    <h2>A working demo after every phase</h2>
+    <p class="sub">The red phases (weeks 1–10) make the minimum version, which is a complete project on its own if time runs short.</p>
+    <div class="weeks"><div></div><div id="wk"></div></div>
+    <div class="road" id="roadrows"></div>
+    <div class="key"><span><i style="background:var(--red)"></i>Minimum version</span><span><i style="background:var(--blue)"></i>Full version</span></div>
+  </div>
+</section>
+
+<section class="band hero" id="tech">
+  <div class="wrap two">
+    <div>
+      <h2>Tech stack</h2>
+      <div class="stack" id="stack"></div>
+    </div>
+    <div>
+      <h2>Team split</h2>
+      <div class="team" id="team"></div>
+      <p class="sub" style="margin-top:14px">Everyone shares design, testing and documentation. Models are tested against textbook values, such as a resting potential near −70 mV.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Educational tool only: the models are simplified and are not for clinical decisions. Full detail, including pages, database fields and API routes, is in PROJECT_PLAN.md.</p>
+  </div>
+</footer>
+
+<script>
+{
+const sys=[
+  ["Heart and circulation","Pressure, flow and the cardiac cycle",[["Cardiac cycle",1],["Blood pressure reflex"],["Blood flow (Poiseuille)"]]],
+  ["Nervous system","Signals, synapses and reflexes",[["Action potential",1],["Synapse and drugs"],["Reflex arc"]]],
+  ["Lungs","Gas exchange and lung function",[["O₂ dissociation curve"],["Spirometry"]]],
+  ["Kidney and acid–base","Fluid, salt and pH balance",[["Nephron"],["Acid–base balance"]]],
+  ["Hormones and metabolism","Feedback loops",[["Glucose–insulin"],["Thyroid axis"]]],
+  ["Drugs","How the body handles a dose",[["Pharmacokinetics",1]]],
+  ["Muscle and immunity","Contraction and defence",[["Muscle contraction"],["Immune response"]]]
+];
+document.getElementById('sysgrid').innerHTML=sys.map(([t,w,l])=>`<section><h3>${t}</h3><p class="what">${w}</p><ul>${l.map(([n,f])=>`<li>${n}${f?'<em>built first</em>':''}</li>`).join('')}</ul></section>`).join('');
+document.getElementById('extras').innerHTML=["Compare normal vs disease","Engineer mode with equations","Explain-this-graph tooltips","Save and share by link","Export PNG and CSV","Play, pause, speed"].map(x=>`<span>${x}</span>`).join('');
+
+const steps=[["Read the case","Story, history, starting vitals"],["Watch the monitor","HR, BP, SpO₂, RR, glucose, ECG"],["Order labs","ABG, electrolytes, with real delays"],["Treat","Fluids, oxygen, insulin, adrenaline"],["Patient responds","Linked models update every system"],["Debrief","Score, timeline, what went right"]];
+document.getElementById('steps').innerHTML=steps.map(([b,s])=>`<li><b>${b}</b><span>${s}</span></li>`).join('');
+
+const road=[["Setup",1,1],["First 3 simulators",2,3],["Accounts and saving",4,5],["4 more simulators",6,7],["Learn module",8,8],["Virtual patient",9,10],["Classroom",11,11],["Gamification",12,12],["Remaining simulators",13,13],["Polish and launch",14,14]];
+document.getElementById('wk').innerHTML=Array.from({length:14},(_,i)=>`<span>${i+1}</span>`).join('');
+document.getElementById('roadrows').innerHTML=road.map(([n,s,e],i)=>`<div class="row"><div class="n">${n}</div><div class="track"><div class="bar${i<6?' mvp':''}" style="left:${(s-1)/14*100}%;width:${(e-s+1)/14*100}%">${e>s?'Wk '+s+'–'+e:'Wk '+s}</div>${i===5?`<div class="mvpline" style="left:${10/14*100}%"></div>`:''}</div></div>`).join('');
+
+const stack=[["Frontend","React, Vite, TypeScript, Tailwind"],["Graphs","Chart.js or Plotly"],["Animation","Canvas, p5.js, SVG (Three.js optional)"],["Engine","Custom RK4 solver in TypeScript"],["Backend","Node.js and Express REST API"],["Database","MongoDB or PostgreSQL"],["Auth","JWT and bcrypt, three roles"],["Hosting","Vercel or Netlify, Render or Railway"],["Testing","Vitest, Supertest, Playwright"],["Polish","Mobile, dark mode, accessibility, languages, offline PWA, optional AI tutor"]];
+document.getElementById('stack').innerHTML=stack.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+
+const team=[["Simulation engine","Solver, all models, unit tests"],["Simulator UI","Animations, graphs, compare and engineer modes"],["Backend","API, database, auth, classroom, analytics"],["Learning and patient","Lessons, quizzes, virtual patient, cases, badges"]];
+document.getElementById('team').innerHTML=team.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+}
+</script>
+</body>
+</html>
