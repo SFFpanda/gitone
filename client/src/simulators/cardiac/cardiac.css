@@ -1,0 +1,29 @@
+.heartrow {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 20px 28px;
+  align-items: center;
+  margin-bottom: 26px;
+}
+@media (max-width: 720px) {
+  .heartrow { grid-template-columns: minmax(0, 1fr); }
+}
+
+.secthead {
+  margin: 28px 0 6px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--ink);
+}
+.sub.small { font-size: 14px; margin-bottom: 14px; }
+
+.sim .stage > .chart { margin-bottom: 18px; }
+
+.caveat {
+  margin-top: 26px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--blue);
+  background: var(--blue-bg);
+  font-size: 14px;
+  border-radius: 0 8px 8px 0;
+  max-width: 78ch;
+}

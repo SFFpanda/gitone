@@ -11,7 +11,7 @@ export interface SimulatorEntry {
 /** The 15 simulators from the project plan. Built ones link to a page. */
 export const simulators: SimulatorEntry[] = [
   { id: 'pk', name: 'Pharmacokinetics', system: 'Drugs', blurb: 'Dose, interval and half-life against the therapeutic window.', model: 'One-compartment model', status: 'ready', path: '#/simulators/pharmacokinetics' },
-  { id: 'cardiac', name: 'Cardiac cycle', system: 'Heart and circulation', blurb: 'Animated heart with ECG, Wiggers diagram and pressure–volume loop.', model: 'Time-varying elastance', status: 'planned' },
+  { id: 'cardiac', name: 'Cardiac cycle', system: 'Heart and circulation', blurb: 'Animated heart with ECG, Wiggers diagram and pressure–volume loop.', model: 'Time-varying elastance', status: 'ready', path: '#/simulators/cardiac-cycle' },
   { id: 'baro', name: 'Blood pressure reflex', system: 'Heart and circulation', blurb: 'Hemorrhage and standing up, corrected by the baroreceptor reflex.', model: 'Feedback control loop', status: 'planned' },
   { id: 'flow', name: 'Blood flow', system: 'Heart and circulation', blurb: 'Vessel radius, viscosity and resistance against flow.', model: "Poiseuille's law", status: 'planned' },
   { id: 'ap', name: 'Action potential', system: 'Nervous system', blurb: 'Stimulate a neuron and block sodium or potassium channels.', model: 'Hodgkin–Huxley', status: 'ready', path: '#/simulators/action-potential' },

@@ -51,7 +51,7 @@ export default function ActionPotentialSim() {
     if (!playing) return;
     let last = performance.now();
     const tick = (ts: number) => {
-      const dt = ((ts - last) / 1000) * 12 * speed; // 12 simulated ms per real second
+      const dt = Math.max(0, ((ts - last) / 1000) * 12 * speed); // 12 simulated ms per real second
       last = ts;
       setNow((v) => {
         const next = v + dt;

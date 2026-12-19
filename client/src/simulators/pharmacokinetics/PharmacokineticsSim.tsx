@@ -40,7 +40,7 @@ export default function PharmacokineticsSim() {
     if (!playing) return;
     let last = performance.now();
     const tick = (ts: number) => {
-      const dt = ((ts - last) / 1000) * 6 * speed; // 6 simulated hours per real second
+      const dt = Math.max(0, ((ts - last) / 1000) * 6 * speed); // 6 simulated hours per real second
       last = ts;
       setNow((v) => {
         const next = v + dt;

@@ -8,7 +8,7 @@ for a one-page visual overview.
 
 ## Status
 
-Phase 0 and the first simulator are built.
+Phase 0 and the first three simulators are built.
 
 | Part | State |
 |---|---|
@@ -16,8 +16,9 @@ Phase 0 and the first simulator are built.
 | Shared UI kit (ParamSlider, LiveChart, PlayControls) | Done |
 | Pharmacokinetics simulator | Done |
 | Action potential simulator (Hodgkin–Huxley) | Done |
+| Cardiac cycle simulator (time-varying elastance) | Done |
 | Home page and simulator catalog | Done |
-| 13 remaining simulators | Planned |
+| 12 remaining simulators | Planned |
 | Virtual patient, Learn, Classroom, backend | Planned |
 
 ## Run it
