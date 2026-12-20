@@ -8,7 +8,7 @@ for a one-page visual overview.
 
 ## Status
 
-Phase 0, all fifteen simulators, the accounts layer, the virtual patient and the Learn module are built. Every organ system in the plan — Nerves and signalling, Heart and circulation, Lungs, Kidney and acid–base, Hormones and metabolism, and Muscle and immunity — is complete. Classroom is what is left.
+Phase 0, all fifteen simulators, the accounts layer, the virtual patient and the Learn module are built. Every organ system in the plan — Nerves and signalling, Heart and circulation, Lungs, Kidney and acid–base, Hormones and metabolism, and Muscle and immunity — is complete.
 
 | Part | State |
 |---|---|
@@ -35,7 +35,6 @@ Phase 0, all fifteen simulators, the accounts layer, the virtual patient and the
 | Immune response simulator (population dynamics) | Done |
 | Learn: 6 guided lessons, graded by the engine | Done, 187 tests |
 | Lesson progress, locally and per account | Done |
-| Classroom | Planned |
 
 ## Run it
 

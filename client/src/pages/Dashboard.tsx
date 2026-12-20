@@ -20,7 +20,7 @@ export default function Dashboard() {
       .catch((err: unknown) => !cancelled && setError(err instanceof ApiError ? err.message : 'Could not load'));
 
     if (user.role !== 'student') {
-      api.classroomOverview().then((o) => !cancelled && setOverview(o)).catch(() => {});
+      api.instructorOverview().then((o) => !cancelled && setOverview(o)).catch(() => {});
     }
     return () => {
       cancelled = true;
@@ -61,15 +61,12 @@ export default function Dashboard() {
 
         {overview ? (
           <section className="group">
-            <h2>Class at a glance</h2>
+            <h2>This server at a glance</h2>
             <div className="dashstats">
               <div><span>Students</span><b>{overview.users.student ?? 0}</b><small>Registered on this server</small></div>
               <div><span>Instructors</span><b>{overview.users.instructor ?? 0}</b><small>Including you</small></div>
               <div><span>Saved experiments</span><b>{overview.experiments}</b><small>Across everyone</small></div>
             </div>
-            <p className="sub" style={{ marginTop: 12, fontSize: 14 }}>
-              Assignments and per-student progress arrive with the classroom module.
-            </p>
           </section>
         ) : null}
 

@@ -21,9 +21,9 @@ export function createApp(db: Database.Database) {
   app.use('/api/share', shareRoutes(db));
   app.use('/api/progress', progressRoutes(db));
 
-  // A first instructor-only route, to prove the role check works end to end.
-  // The classroom module will build on this.
-  app.get('/api/classroom/overview', requireAuth, requireRole('instructor', 'admin'), (req, res) => {
+  // Instructor-only summary of the server, and the route that proves the role
+  // check works end to end.
+  app.get('/api/instructor/overview', requireAuth, requireRole('instructor', 'admin'), (req, res) => {
     const counts = db
       .prepare<[], { role: Role; n: number }>('SELECT role, COUNT(*) AS n FROM users GROUP BY role')
       .all();

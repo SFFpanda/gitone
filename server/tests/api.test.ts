@@ -233,10 +233,10 @@ describe('sharing', () => {
 });
 
 describe('roles', () => {
-  it('keeps the classroom overview away from students', async () => {
+  it('keeps the instructor overview away from students', async () => {
     const student = await tokenFor();
     await request(app)
-      .get('/api/classroom/overview')
+      .get('/api/instructor/overview')
       .set({ Authorization: `Bearer ${student}` })
       .expect(403);
   });
@@ -244,14 +244,14 @@ describe('roles', () => {
   it('lets an instructor in', async () => {
     const instructor = await tokenFor({ email: 'teacher@example.edu', role: 'instructor' });
     const res = await request(app)
-      .get('/api/classroom/overview')
+      .get('/api/instructor/overview')
       .set({ Authorization: `Bearer ${instructor}` })
       .expect(200);
     expect(res.body.users.instructor).toBe(1);
   });
 
-  it('refuses the classroom overview without any token', async () => {
-    await request(app).get('/api/classroom/overview').expect(401);
+  it('refuses the instructor overview without any token', async () => {
+    await request(app).get('/api/instructor/overview').expect(401);
   });
 });
 

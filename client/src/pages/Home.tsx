@@ -5,7 +5,6 @@ const modules = [
   ['Simulators', 'Fifteen organ-system labs with live graphs, disease presets and the equations on show.'],
   ['Virtual patient', 'One patient whose systems are linked. Treat them through five clinical cases and get a scored debrief.'],
   ['Learn', 'Guided lessons, quizzes set inside the simulators, flashcards and a glossary.'],
-  ['Classroom', 'Instructors create classes, set assignments and watch where the class struggles.'],
   ['Profile', 'Accounts and roles, saved experiments, progress and badges.'],
   ['Everywhere', 'Works on a phone, in dark mode, offline, and with a keyboard.'],
 ];

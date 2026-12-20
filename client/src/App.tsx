@@ -71,7 +71,6 @@ function Shell({ children }: { children: React.ReactNode }) {
           <NavLink to="/simulators">Simulators</NavLink>
           <NavLink to="/patient">Patient</NavLink>
           <NavLink to="/learn">Learn</NavLink>
-          <span className="soon" title="Planned">Classroom</span>
           <AccountMenu />
         </nav>
       </header>

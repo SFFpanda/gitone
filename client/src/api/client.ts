@@ -150,6 +150,6 @@ export const api = {
       method: 'DELETE',
     }),
 
-  classroomOverview: () =>
-    call<{ viewer: string; users: Record<string, number>; experiments: number }>('/api/classroom/overview'),
+  instructorOverview: () =>
+    call<{ viewer: string; users: Record<string, number>; experiments: number }>('/api/instructor/overview'),
 };
