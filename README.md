@@ -8,7 +8,7 @@ for a one-page visual overview.
 
 ## Status
 
-Phase 0, the first five simulators, the accounts layer and the virtual patient are built.
+Phase 0, nine of the fifteen simulators, the accounts layer and the virtual patient are built. Heart and circulation and Lungs are complete organ systems.
 
 | Part | State |
 |---|---|
@@ -23,7 +23,11 @@ Phase 0, the first five simulators, the accounts layer and the virtual patient a
 | API server: accounts, saved experiments, sharing | Done, 23 API tests |
 | Sign in / sign up / dashboard / shared-link viewer | Done |
 | Virtual patient: coupled model, 5 cases, monitor, debrief | Done, 64 engine tests |
-| 10 remaining simulators | Planned |
+| Blood flow simulator (Poiseuille's law) | Done |
+| Baroreflex simulator (closed-loop feedback control) | Done |
+| Spirometry simulator (parametric flow–volume loop) | Done |
+| Acid–base simulator (Henderson–Hasselbalch) | Done |
+| 6 remaining simulators | Planned |
 | Learn, Classroom | Planned |
 
 ## Run it

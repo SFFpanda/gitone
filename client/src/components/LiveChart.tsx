@@ -26,6 +26,14 @@ interface Props {
   marker?: number;
   yMin?: number;
   yMax?: number;
+  /**
+   * Left and right edges of the x axis. Default is 0 to the largest x.
+   * A chart whose x never goes near zero, such as pH, needs these.
+   */
+  xMin?: number;
+  xMax?: number;
+  /** Decimal places on the x tick labels. Default 0 unless the range is small. */
+  xTickDecimals?: number;
   /** Horizontal reference lines, e.g. the resting potential. */
   rules?: { at: number; label: string }[];
   height?: number;
@@ -38,7 +46,7 @@ const PAD = { l: 56, r: 16, t: 16, b: 40 };
  * A small dependency-free SVG line chart that redraws on resize.
  * Shared by every simulator so the graphs look alike across the app.
  */
-export default function LiveChart({ series, xLabel, yLabel, bands = [], marker, yMin, yMax, rules = [], height = 300, caption }: Props) {
+export default function LiveChart({ series, xLabel, yLabel, bands = [], marker, yMin, yMax, xMin, xMax, xTickDecimals, rules = [], height = 300, caption }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(720);
   const [hover, setHover] = useState<{ x: number; y: number; vx: number; vy: number } | null>(null);
@@ -53,14 +61,21 @@ export default function LiveChart({ series, xLabel, yLabel, bands = [], marker, 
 
   const allX = series.flatMap((s) => s.x);
   const allY = series.flatMap((s) => s.y);
-  const x1 = allX.length ? Math.max(...allX) : 1;
+  const x0 = xMin ?? 0;
+  const x1 = xMax ?? (allX.length ? Math.max(...allX) : 1);
   const topData = allY.length ? Math.max(...allY) : 1;
   const bandTop = bands.length ? Math.max(...bands.map((b) => b.to)) : 0;
   const y1 = (yMax ?? Math.max(topData, bandTop) * 1.12) || 1;
-  const y0 = yMin ?? 0;
+  // Default the floor to zero, but never clip a series that goes negative:
+  // a flow-volume loop spends half its life below the axis.
+  const lowData = allY.length ? Math.min(...allY) : 0;
+  const y0 = yMin ?? (lowData < 0 ? lowData * 1.12 : 0);
+
+  const xSpan = x1 - x0 || 1;
+  const decimals = xTickDecimals ?? (xSpan <= 2 ? 2 : xSpan <= 10 ? 1 : 0);
 
   const h = height;
-  const px = (v: number) => PAD.l + (v / (x1 || 1)) * (w - PAD.l - PAD.r);
+  const px = (v: number) => PAD.l + ((v - x0) / xSpan) * (w - PAD.l - PAD.r);
   const py = (v: number) => h - PAD.b - ((v - y0) / (y1 - y0 || 1)) * (h - PAD.t - PAD.b);
 
   /** Round tick values covering [lo, hi]. */
@@ -80,7 +95,7 @@ export default function LiveChart({ series, xLabel, yLabel, bands = [], marker, 
     const rect = e.currentTarget.getBoundingClientRect();
     const sx = ((e.clientX - rect.left) / rect.width) * w;
     if (sx < PAD.l || sx > w - PAD.r || !series[0]?.x.length) return setHover(null);
-    const vx = ((sx - PAD.l) / (w - PAD.l - PAD.r)) * x1;
+    const vx = x0 + ((sx - PAD.l) / (w - PAD.l - PAD.r)) * xSpan;
     const s = series[0];
     let lo = 0;
     let hi = s.x.length - 1;
@@ -118,8 +133,8 @@ export default function LiveChart({ series, xLabel, yLabel, bands = [], marker, 
             <text x={PAD.l - 8} y={py(v) + 4} textAnchor="end" className="tick">{v}</text>
           </g>
         ))}
-        {ticks(0, x1, 6).map((v) => (
-          <text key={v} x={px(v)} y={h - PAD.b + 18} textAnchor="middle" className="tick">{v}</text>
+        {ticks(x0, x1, 6).map((v) => (
+          <text key={v} x={px(v)} y={h - PAD.b + 18} textAnchor="middle" className="tick">{v.toFixed(decimals)}</text>
         ))}
 
         {rules.map((r) => (
@@ -138,7 +153,7 @@ export default function LiveChart({ series, xLabel, yLabel, bands = [], marker, 
           <path key={s.label} d={path(s)} fill="none" stroke={s.color} strokeWidth={2} strokeDasharray={s.dashed ? '5 4' : undefined} />
         ))}
 
-        {marker !== undefined && marker > 0 ? (
+        {marker !== undefined && marker >= x0 && marker <= x1 ? (
           <line x1={px(marker)} x2={px(marker)} y1={PAD.t} y2={h - PAD.b} className="marker" />
         ) : null}
 
@@ -147,7 +162,7 @@ export default function LiveChart({ series, xLabel, yLabel, bands = [], marker, 
             <line x1={hover.x} x2={hover.x} y1={PAD.t} y2={h - PAD.b} className="grid" />
             <circle cx={hover.x} cy={hover.y} r={4} fill={series[0].color} />
             <text x={Math.min(hover.x + 8, w - PAD.r - 90)} y={Math.max(hover.y - 10, PAD.t + 12)} className="readout">
-              {hover.vx.toFixed(1)} {xLabel.split(' ')[0]} · {hover.vy.toFixed(1)}
+              {hover.vx.toFixed(decimals)} {xLabel.split(' ')[0]} · {hover.vy.toFixed(1)}
             </text>
           </g>
         ) : null}

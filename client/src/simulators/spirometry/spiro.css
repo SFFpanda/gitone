@@ -1,0 +1,20 @@
+.sim .stage > .chart { margin-bottom: 18px; }
+
+.pattern {
+  margin: 0 0 18px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.pattern.obstructive, .pattern.mixed { border-left-color: var(--red); }
+.pattern h3::first-letter { text-transform: uppercase; }
+.pattern h3 { margin: 0 0 8px; font-family: var(--display); font-size: 1.15rem;  }
+.pattern p { margin: 0; font-size: 0.95rem; line-height: 1.55; }
+
+.predicted { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 14px; }
+.predicted div { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.predicted span { display: block; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mute); }
+.predicted b { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.predicted b.low { color: var(--red); }

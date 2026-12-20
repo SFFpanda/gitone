@@ -43,3 +43,38 @@
 .learn h3 { padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
 .learn ol { margin: 12px 0 0; padding-left: 20px; }
 .learn li { margin-bottom: 8px; max-width: 70ch; }
+
+/* Shared by the simulators that need a checkbox or a written verdict. */
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 4px;
+  font-size: 0.9rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+.check input { width: 16px; height: 16px; accent-color: var(--red); }
+
+.verdict {
+  margin: 0 0 18px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.verdict.alert { border-left-color: var(--red); }
+
+.verdict h3::first-letter { text-transform: uppercase; }
+.verdict h3 {
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  
+}
+.verdict p { margin: 0 0 8px; font-size: 0.95rem; line-height: 1.55; }
+.verdict .expected { color: var(--mute); }
+.verdict .expected b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.verdict ul { margin: 10px 0 0; padding-left: 18px; }
+.verdict li { font-size: 0.9rem; line-height: 1.5; color: var(--mute); margin-bottom: 4px; }

@@ -6,10 +6,14 @@ import VirtualPatient from './patient/VirtualPatient';
 import SharedExperimentPage from './pages/SharedExperiment';
 import SignIn from './pages/SignIn';
 import Simulators from './pages/Simulators';
+import AcidBaseSim from './simulators/acidBase/AcidBaseSim';
 import ActionPotentialSim from './simulators/actionPotential/ActionPotentialSim';
+import BaroreflexSim from './simulators/baroreflex/BaroreflexSim';
+import BloodFlowSim from './simulators/bloodFlow/BloodFlowSim';
 import CardiacSim from './simulators/cardiac/CardiacSim';
 import GlucoseSim from './simulators/glucose/GlucoseSim';
 import OxygenSim from './simulators/oxygen/OxygenSim';
+import SpirometrySim from './simulators/spirometry/SpirometrySim';
 import PharmacokineticsSim from './simulators/pharmacokinetics/PharmacokineticsSim';
 import './App.css';
 
@@ -91,6 +95,10 @@ export default function App() {
             <Route path="/simulators/cardiac-cycle" element={<CardiacSim />} />
             <Route path="/simulators/oxygen-curve" element={<OxygenSim />} />
             <Route path="/simulators/glucose-insulin" element={<GlucoseSim />} />
+            <Route path="/simulators/blood-flow" element={<BloodFlowSim />} />
+            <Route path="/simulators/baroreflex" element={<BaroreflexSim />} />
+            <Route path="/simulators/spirometry" element={<SpirometrySim />} />
+            <Route path="/simulators/acid-base" element={<AcidBaseSim />} />
             <Route path="/patient" element={<VirtualPatient />} />
             <Route path="/signin" element={<SignIn mode="signin" />} />
             <Route path="/signup" element={<SignIn mode="signup" />} />

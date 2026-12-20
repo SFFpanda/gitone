@@ -1,0 +1,13 @@
+.sim .stage > .chart { margin-bottom: 18px; }
+
+.fourth {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--red);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.fourth p { margin: 0; font-size: 0.95rem; line-height: 1.55; }
+.fourth b { color: var(--red); }
