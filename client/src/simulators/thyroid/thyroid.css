@@ -1,0 +1,17 @@
+.sim .stage > .chart { margin-bottom: 18px; }
+
+.labs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0 0 18px; }
+.labs div { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--surface); }
+.labs span { display: block; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mute); }
+.labs b { display: block; font-size: 1.5rem; font-variant-numeric: tabular-nums; margin: 2px 0; }
+.labs b.high { color: var(--red); }
+.labs b.low { color: var(--blue); }
+.labs small { color: var(--mute); font-size: 0.78rem; }
+.labs .flag { display: inline-block; margin-left: 6px; font-size: 0.9rem; font-weight: 700; }
+
+.timeline { display: flex; gap: 8px; margin: 0 0 18px; overflow-x: auto; }
+.timeline div { flex: 1 1 0; min-width: 94px; border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; background: var(--bg); }
+.timeline div.now { border-color: var(--red); }
+.timeline span { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--mute); }
+.timeline b { font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+.timeline i { display: block; font-style: normal; font-size: 0.76rem; color: var(--mute); }

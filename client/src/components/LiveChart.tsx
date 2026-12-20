@@ -137,7 +137,9 @@ export default function LiveChart({ series, xLabel, yLabel, bands = [], marker, 
           <text key={v} x={px(v)} y={h - PAD.b + 18} textAnchor="middle" className="tick">{v.toFixed(decimals)}</text>
         ))}
 
-        {rules.map((r) => (
+        {rules
+          .filter((r) => r.at >= y0 && r.at <= y1)
+          .map((r) => (
           <g key={r.label}>
             <line x1={PAD.l} x2={w - PAD.r} y1={py(r.at)} y2={py(r.at)} className="rule" />
             <text x={w - PAD.r - 6} y={py(r.at) - 5} textAnchor="end" className="bandlabel">{r.label}</text>

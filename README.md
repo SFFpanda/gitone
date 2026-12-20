@@ -8,7 +8,7 @@ for a one-page visual overview.
 
 ## Status
 
-Phase 0, nine of the fifteen simulators, the accounts layer and the virtual patient are built. Heart and circulation and Lungs are complete organ systems.
+Phase 0, eleven of the fifteen simulators, the accounts layer and the virtual patient are built. Heart and circulation, Lungs, Kidney and acid–base, and Hormones and metabolism are complete organ systems.
 
 | Part | State |
 |---|---|
@@ -27,7 +27,9 @@ Phase 0, nine of the fifteen simulators, the accounts layer and the virtual pati
 | Baroreflex simulator (closed-loop feedback control) | Done |
 | Spirometry simulator (parametric flow–volume loop) | Done |
 | Acid–base simulator (Henderson–Hasselbalch) | Done |
-| 6 remaining simulators | Planned |
+| Nephron simulator (segment-by-segment tubule) | Done |
+| Thyroid axis simulator (three-hormone feedback loop) | Done |
+| 4 remaining simulators | Planned |
 | Learn, Classroom | Planned |
 
 ## Run it

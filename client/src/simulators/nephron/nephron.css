@@ -1,0 +1,10 @@
+.sim .stage > .chart { margin-bottom: 18px; }
+
+.tubule { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.86rem; }
+.tubule th, .tubule td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; }
+.tubule th:first-child, .tubule td:first-child { text-align: left; }
+.tubule thead th { font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mute); font-weight: 600; }
+.tubule tbody td { font-variant-numeric: tabular-nums; }
+.tubule tbody td:first-child { font-weight: 600; }
+.tubule tbody tr:last-child { background: var(--red-bg); }
+.tubule small { display: block; font-weight: 400; color: var(--mute); font-size: 0.78rem; line-height: 1.4; margin-top: 2px; }

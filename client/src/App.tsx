@@ -12,8 +12,10 @@ import BaroreflexSim from './simulators/baroreflex/BaroreflexSim';
 import BloodFlowSim from './simulators/bloodFlow/BloodFlowSim';
 import CardiacSim from './simulators/cardiac/CardiacSim';
 import GlucoseSim from './simulators/glucose/GlucoseSim';
+import NephronSim from './simulators/nephron/NephronSim';
 import OxygenSim from './simulators/oxygen/OxygenSim';
 import SpirometrySim from './simulators/spirometry/SpirometrySim';
+import ThyroidSim from './simulators/thyroid/ThyroidSim';
 import PharmacokineticsSim from './simulators/pharmacokinetics/PharmacokineticsSim';
 import './App.css';
 
@@ -99,6 +101,8 @@ export default function App() {
             <Route path="/simulators/baroreflex" element={<BaroreflexSim />} />
             <Route path="/simulators/spirometry" element={<SpirometrySim />} />
             <Route path="/simulators/acid-base" element={<AcidBaseSim />} />
+            <Route path="/simulators/nephron" element={<NephronSim />} />
+            <Route path="/simulators/thyroid" element={<ThyroidSim />} />
             <Route path="/patient" element={<VirtualPatient />} />
             <Route path="/signin" element={<SignIn mode="signin" />} />
             <Route path="/signup" element={<SignIn mode="signup" />} />
