@@ -39,6 +39,16 @@ export interface SharedExperiment {
   createdAt: string;
 }
 
+/** One answered lesson step, as the server stores it. */
+export interface ProgressRecord {
+  given: string;
+  verdict: 'right' | 'close' | 'wrong';
+  attempts: number;
+  at: string;
+}
+
+export type ProgressMap = Record<string, Record<string, ProgressRecord>>;
+
 export class ApiError extends Error {
   readonly status: number;
 
@@ -129,6 +139,16 @@ export const api = {
     }),
 
   openShared: (shareId: string) => call<{ experiment: SharedExperiment }>(`/api/share/${shareId}`),
+
+  getProgress: () => call<{ progress: ProgressMap }>('/api/progress'),
+
+  putProgress: (progress: ProgressMap) =>
+    call<{ progress: ProgressMap }>('/api/progress', { method: 'PUT', body: JSON.stringify({ progress }) }),
+
+  clearProgress: (lessonId?: string) =>
+    call<void>(`/api/progress${lessonId ? `?lessonId=${encodeURIComponent(lessonId)}` : ''}`, {
+      method: 'DELETE',
+    }),
 
   classroomOverview: () =>
     call<{ viewer: string; users: Record<string, number>; experiments: number }>('/api/classroom/overview'),

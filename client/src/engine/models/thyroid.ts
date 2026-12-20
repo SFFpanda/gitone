@@ -225,12 +225,16 @@ export function summarize(p: ThyroidParams, from?: ThyroidState): ThyroidSummary
   const lowT4 = final.freeT4 < FT4_RANGE[0];
   const highT4 = final.freeT4 > FT4_RANGE[1];
 
+  // Order matters, and the trap is central hypothyroidism: a low TSH with
+  // a LOW T4 is a failing pituitary, not a mild hyperthyroidism. It has to
+  // be caught before the low-TSH branch, or the label comes out as the
+  // opposite of the truth.
   let diagnosis: Diagnosis = 'euthyroid';
   if (highTsh && lowT4) diagnosis = 'primary hypothyroidism';
-  else if (highTsh && !lowT4) diagnosis = 'subclinical hypothyroidism';
+  else if (highTsh) diagnosis = 'subclinical hypothyroidism';
+  else if (lowT4) diagnosis = 'central hypothyroidism';
   else if (lowTsh && highT4) diagnosis = p.levothyroxine > 0 ? 'overtreated' : 'primary hyperthyroidism';
-  else if (lowTsh && !highT4) diagnosis = 'subclinical hyperthyroidism';
-  else if (lowT4 && !highTsh) diagnosis = 'central hypothyroidism';
+  else if (lowTsh) diagnosis = 'subclinical hyperthyroidism';
   if (p.deiodinase < 0.55 && !highTsh && !lowTsh) diagnosis = 'non-thyroidal illness';
 
   const notes: string[] = [];

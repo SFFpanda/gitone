@@ -8,7 +8,7 @@ for a one-page visual overview.
 
 ## Status
 
-Phase 0, all fifteen simulators, the accounts layer and the virtual patient are built. Every organ system in the plan — Nerves and signalling, Heart and circulation, Lungs, Kidney and acid–base, Hormones and metabolism, and Muscle and immunity — is complete. What is left is the Learn and Classroom layers on top of them.
+Phase 0, all fifteen simulators, the accounts layer, the virtual patient and the Learn module are built. Every organ system in the plan — Nerves and signalling, Heart and circulation, Lungs, Kidney and acid–base, Hormones and metabolism, and Muscle and immunity — is complete. Classroom is what is left.
 
 | Part | State |
 |---|---|
@@ -33,7 +33,9 @@ Phase 0, all fifteen simulators, the accounts layer and the virtual patient are 
 | Reflex arc simulator (monosynaptic pathway with lesions) | Done |
 | Muscle contraction simulator (Hill model, length–tension) | Done |
 | Immune response simulator (population dynamics) | Done |
-| Learn, Classroom | Planned |
+| Learn: 6 guided lessons, graded by the engine | Done, 187 tests |
+| Lesson progress, locally and per account | Done |
+| Classroom | Planned |
 
 ## Run it
 
@@ -96,6 +98,49 @@ server/src/
 
 The engine never imports React. That keeps every model unit-testable on its own, and
 lets the same model drive both a stand-alone simulator and the virtual patient later.
+
+## The Learn module
+
+Six guided lessons that walk one idea at a time through the simulators the
+student already has: why a myasthenic muscle fades, what a tendon hammer can
+tell you, preload against afterload against contractility, why the oxygen curve
+is an S, reading a blood gas in four steps, and why a thyroid test is booked six
+weeks out.
+
+Each step is predict-then-run. The student commits to an answer before the model
+gives its own, because a prediction you had to make is the one that sticks.
+
+**A lesson never stores the answer to its own question.** It stores a function
+that works the answer out by running the same engine the simulator runs:
+
+```ts
+question: {
+  kind: 'value',
+  prompt: 'The filling pressure goes from 8 to 10 mmHg. What is the stroke volume now?',
+  resolve: () => ({ value: run({ preload: 10 }).strokeVolume }),
+  because: 'More in, more out. The ventricle was not made stronger — it was made fuller.',
+}
+```
+
+That costs a little indirection and buys two things. A lesson cannot drift out of
+date when a model is corrected. And a test can resolve every question in every
+lesson against the live engine, check that the answer is one of the options
+offered, and feed it back through the grader — so a model change that would break
+a lesson fails the suite instead of confusing a student.
+
+Writing the lessons found four things this way. Three were places where a model
+disagreed with what the lesson wanted to claim, and those became steps about
+where the model stops being true — the cardiac model's Starling curve is a
+straight line, because its relaxed ventricle is a linear spring rather than an
+exponential one. The fourth was a genuine bug: the thyroid model labelled a low
+TSH beside a low free T4 as subclinical *hyper*thyroidism, which is the opposite
+of the truth, because the branch for central hypothyroidism came too late in the
+chain. It now has a regression test.
+
+Progress is kept in the browser whether or not you have an account, and signing
+in merges it into the account rather than replacing it, so anything tried before
+signing up is kept. The sync is an upsert that can only improve a verdict, which
+means a stale tab cannot erase a right answer.
 
 ## The virtual patient
 

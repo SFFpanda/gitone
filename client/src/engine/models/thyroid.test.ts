@@ -227,3 +227,28 @@ describe('the integration', () => {
     }
   });
 });
+
+describe('naming the pattern', () => {
+  it('calls a low TSH with a low T4 central hypothyroidism, not hyperthyroidism', () => {
+    // The trap. A failing pituitary cannot raise a TSH, so the pattern is
+    // a low-ish TSH beside a frankly low T4 — the opposite of the mild
+    // hyperthyroidism a low TSH would normally suggest. Getting the order
+    // of these branches wrong labels the patient with the opposite of
+    // what they have.
+    const s = summarize({ ...standardParams, pituitaryFunction: 0.02 });
+    expect(s.freeT4).toBeLessThan(FT4_RANGE[0]);
+    expect(s.tsh).toBeLessThan(TSH_RANGE[1]);
+    expect(s.diagnosis).toBe('central hypothyroidism');
+  });
+
+  it('still calls a low TSH with a normal T4 subclinical hyperthyroidism', () => {
+    const s = summarize({ ...standardParams, tshReceptorAntibody: 0.5 });
+    expect(s.tsh).toBeLessThan(TSH_RANGE[0]);
+    expect(s.freeT4).toBeLessThanOrEqual(FT4_RANGE[1]);
+    expect(s.diagnosis).toBe('subclinical hyperthyroidism');
+  });
+
+  it('calls a high TSH with a low T4 primary hypothyroidism, whatever else is true', () => {
+    expect(summarize({ ...standardParams, thyroidCapacity: 0.15 }).diagnosis).toBe('primary hypothyroidism');
+  });
+});

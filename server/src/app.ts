@@ -5,6 +5,7 @@ import { requireAuth, requireRole } from './auth';
 import type { Role } from './db';
 import { authRoutes } from './routes/auth';
 import { experimentRoutes, shareRoutes } from './routes/experiments';
+import { progressRoutes } from './routes/progress';
 
 export function createApp(db: Database.Database) {
   const app = express();
@@ -18,6 +19,7 @@ export function createApp(db: Database.Database) {
   app.use('/api/auth', authRoutes(db));
   app.use('/api/experiments', experimentRoutes(db));
   app.use('/api/share', shareRoutes(db));
+  app.use('/api/progress', progressRoutes(db));
 
   // A first instructor-only route, to prove the role check works end to end.
   // The classroom module will build on this.

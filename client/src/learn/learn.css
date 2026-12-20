@@ -1,0 +1,105 @@
+/* The Learn module: a lesson index and the step-by-step player. */
+
+.progressline { font-weight: 600; color: var(--ink); margin-top: 10px; }
+.band .sub + .sub { margin-top: 12px; }
+
+.lessoncard .lessonbar { margin: 12px 0 2px; }
+
+.lessonbar { height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.lessonbar span { display: block; height: 100%; background: var(--red); transition: width 0.3s ease; }
+.lessonbar.big { height: 7px; margin-top: 14px; max-width: 520px; }
+
+.lessonmeta { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 14px; }
+.lessonmeta span { font-size: 0.85rem; color: var(--mute); }
+.lessonmeta span + span::before { content: '·'; margin-right: 16px; color: var(--line); }
+
+.resetbtn {
+  border: 1px solid var(--line); background: var(--surface); color: var(--mute);
+  border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 0.8rem; cursor: pointer;
+}
+.resetbtn:hover { border-color: var(--red); color: var(--red); }
+
+/* Needs to beat .wrap's own max-width, which the shared page stylesheet
+   sets. A 1280px line of prose is unreadable; 760 is about 90 characters. */
+.lesson .lessonbody { display: grid; gap: 20px; padding-bottom: 56px; max-width: 760px; }
+
+.step { border: 1px solid var(--line); border-radius: 14px; padding: 22px 26px; background: var(--surface); }
+.step > header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.step > header h2 { margin: 0; font-size: 1.22rem; }
+.stepnum {
+  flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--red); color: var(--on-accent);
+  font-size: 0.85rem; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.step p { line-height: 1.62; margin: 0 0 12px; }
+.step p:last-child { margin-bottom: 0; }
+
+.openbtn {
+  border: 1px solid var(--blue); background: var(--blue-bg); color: var(--blue);
+  border-radius: 999px; padding: 7px 16px; font: inherit; font-weight: 600; cursor: pointer;
+}
+.openbtn:hover { background: var(--blue); color: var(--on-accent); }
+.opennote { display: block; margin-top: 6px; color: var(--mute); font-size: 0.8rem; }
+
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 4px 0 16px; }
+.figures div { border: 1px solid var(--line); border-radius: 10px; padding: 10px 13px; background: var(--bg); }
+.figures span { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--mute); }
+.figures b { display: block; font-size: 1.02rem; font-variant-numeric: tabular-nums; margin: 3px 0 1px; }
+.figures small { color: var(--mute); font-size: 0.76rem; line-height: 1.4; display: block; }
+
+.question { border: 1px solid var(--line); border-left: 3px solid var(--mute); border-radius: 12px; padding: 16px 18px; margin-top: 16px; background: var(--bg); }
+.question.right { border-left-color: var(--ok); }
+.question.close { border-left-color: var(--warn); }
+.question.wrong { border-left-color: var(--red); }
+.question .prompt { font-weight: 650; margin-bottom: 12px; }
+
+.choices { display: grid; gap: 8px; }
+.choices button {
+  text-align: left; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  border-radius: 9px; padding: 10px 14px; font: inherit; cursor: pointer; line-height: 1.45;
+}
+.choices button:hover:not(:disabled) { border-color: var(--red); }
+/* The chosen option is coloured by the verdict, not always red: a correct
+   answer outlined in red contradicts the word next to it. */
+.choices button.picked { border-color: var(--mute); color: var(--ink); font-weight: 600; }
+.question.right .choices button.picked { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 10%, transparent); }
+.question.close .choices button.picked { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 12%, transparent); }
+.question.wrong .choices button.picked { border-color: var(--red); background: var(--red-bg); }
+.choices button:disabled { cursor: default; opacity: 0.75; }
+.choices button.picked:disabled { opacity: 1; }
+
+.valueform { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.valueform input {
+  width: 160px; border: 1px solid var(--line); border-radius: 9px; padding: 9px 12px;
+  font: inherit; font-variant-numeric: tabular-nums; background: var(--surface); color: var(--ink);
+}
+.valueform input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+.valueform .unit { color: var(--mute); font-size: 0.88rem; }
+.valueform button {
+  border: 1px solid var(--red); background: var(--red); color: var(--on-accent);
+  border-radius: 999px; padding: 9px 20px; font: inherit; font-weight: 600; cursor: pointer;
+}
+.valueform button:disabled {
+  background: var(--line); border-color: var(--line); color: var(--mute); cursor: default;
+}
+
+.feedback { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.feedback p { margin-bottom: 8px; }
+.feedback p:last-child { margin-bottom: 0; }
+.verdictline b { font-size: 1rem; }
+.question.right .verdictline b { color: var(--ok); }
+.question.close .verdictline b { color: var(--warn); }
+.question.wrong .verdictline b { color: var(--red); }
+
+.nudge { margin-top: 12px; color: var(--mute); font-size: 0.84rem; font-style: italic; }
+
+.step.takeaway { border-color: var(--red); }
+.step.takeaway .stepnum { background: var(--ok); }
+.step.takeaway p { font-size: 1.05rem; }
+.done { font-weight: 600; color: var(--ok); }
+.mutedline { color: var(--mute); font-size: 0.9rem; }
+
+@media (max-width: 640px) {
+  .step { padding: 18px 16px; }
+  .valueform input { width: 120px; }
+}

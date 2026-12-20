@@ -272,3 +272,149 @@ describe('database integrity', () => {
     expect(db.prepare('SELECT COUNT(*) AS n FROM users').get()).toEqual({ n: 1 });
   });
 });
+
+describe('lesson progress', () => {
+  const auth = (t: string) => ({ Authorization: `Bearer ${t}` });
+
+  const sampleProgress = {
+    'cardiac-starling': {
+      preload: { given: '89', verdict: 'right', attempts: 1 },
+      afterload: { given: 'up', verdict: 'wrong', attempts: 2 },
+    },
+  };
+
+  it('refuses everything without a token', async () => {
+    await request(app).get('/api/progress').expect(401);
+    await request(app).put('/api/progress').send({ progress: {} }).expect(401);
+    await request(app).delete('/api/progress').expect(401);
+  });
+
+  it('starts empty', async () => {
+    const token = await tokenFor();
+    const res = await request(app).get('/api/progress').set(auth(token)).expect(200);
+    expect(res.body.progress).toEqual({});
+  });
+
+  it('saves and reads back a lesson', async () => {
+    const token = await tokenFor();
+    const put = await request(app)
+      .put('/api/progress')
+      .set(auth(token))
+      .send({ progress: sampleProgress })
+      .expect(200);
+    expect(put.body.progress['cardiac-starling'].preload.verdict).toBe('right');
+    expect(put.body.progress['cardiac-starling'].afterload.attempts).toBe(2);
+
+    const get = await request(app).get('/api/progress').set(auth(token)).expect(200);
+    expect(get.body.progress).toEqual(put.body.progress);
+  });
+
+  it('never lets a verdict go backwards', async () => {
+    // A stale tab syncing an old wrong answer must not erase a right one.
+    const token = await tokenFor();
+    await request(app)
+      .put('/api/progress')
+      .set(auth(token))
+      .send({ progress: { l: { s: { given: '70', verdict: 'right', attempts: 3 } } } })
+      .expect(200);
+
+    const res = await request(app)
+      .put('/api/progress')
+      .set(auth(token))
+      .send({ progress: { l: { s: { given: 'nonsense', verdict: 'wrong', attempts: 1 } } } })
+      .expect(200);
+
+    expect(res.body.progress.l.s.verdict).toBe('right');
+    expect(res.body.progress.l.s.given).toBe('70');
+    expect(res.body.progress.l.s.attempts).toBe(3);
+  });
+
+  it('does let a verdict improve', async () => {
+    const token = await tokenFor();
+    await request(app)
+      .put('/api/progress')
+      .set(auth(token))
+      .send({ progress: { l: { s: { given: 'a', verdict: 'wrong', attempts: 1 } } } });
+    const res = await request(app)
+      .put('/api/progress')
+      .set(auth(token))
+      .send({ progress: { l: { s: { given: 'b', verdict: 'right', attempts: 2 } } } })
+      .expect(200);
+    expect(res.body.progress.l.s).toMatchObject({ given: 'b', verdict: 'right', attempts: 2 });
+  });
+
+  it('keeps the larger attempt count even when the verdict does not change', async () => {
+    const token = await tokenFor();
+    await request(app)
+      .put('/api/progress')
+      .set(auth(token))
+      .send({ progress: { l: { s: { given: 'a', verdict: 'close', attempts: 9 } } } });
+    const res = await request(app)
+      .put('/api/progress')
+      .set(auth(token))
+      .send({ progress: { l: { s: { given: 'a', verdict: 'close', attempts: 2 } } } });
+    expect(res.body.progress.l.s.attempts).toBe(9);
+  });
+
+  it('merges a second lesson without touching the first', async () => {
+    const token = await tokenFor();
+    await request(app).put('/api/progress').set(auth(token)).send({ progress: sampleProgress });
+    const res = await request(app)
+      .put('/api/progress')
+      .set(auth(token))
+      .send({ progress: { 'oxygen-delivery': { 'flat-top': { given: '2', verdict: 'right', attempts: 1 } } } })
+      .expect(200);
+    expect(Object.keys(res.body.progress).sort()).toEqual(['cardiac-starling', 'oxygen-delivery']);
+  });
+
+  it("keeps one student out of another student's records", async () => {
+    const mine = await tokenFor();
+    const theirs = await tokenFor({ email: 'ben@example.edu' });
+    await request(app).put('/api/progress').set(auth(mine)).send({ progress: sampleProgress });
+    const res = await request(app).get('/api/progress').set(auth(theirs)).expect(200);
+    expect(res.body.progress).toEqual({});
+  });
+
+  it('rejects a malformed body', async () => {
+    const token = await tokenFor();
+    for (const body of [
+      {},
+      { progress: 'nope' },
+      { progress: { l: { s: { given: 'a', verdict: 'maybe', attempts: 1 } } } },
+      { progress: { l: { s: { given: 'a', verdict: 'right', attempts: 0 } } } },
+      { progress: { l: { s: { given: 'a', verdict: 'right' } } } },
+    ]) {
+      await request(app).put('/api/progress').set(auth(token)).send(body).expect(400);
+    }
+  });
+
+  it('clears one lesson, or all of them', async () => {
+    const token = await tokenFor();
+    await request(app)
+      .put('/api/progress')
+      .set(auth(token))
+      .send({
+        progress: {
+          one: { s: { given: 'a', verdict: 'right', attempts: 1 } },
+          two: { s: { given: 'b', verdict: 'right', attempts: 1 } },
+        },
+      });
+
+    await request(app).delete('/api/progress?lessonId=one').set(auth(token)).expect(204);
+    let res = await request(app).get('/api/progress').set(auth(token));
+    expect(Object.keys(res.body.progress)).toEqual(['two']);
+
+    await request(app).delete('/api/progress').set(auth(token)).expect(204);
+    res = await request(app).get('/api/progress').set(auth(token));
+    expect(res.body.progress).toEqual({});
+  });
+
+  it('goes away with the student', async () => {
+    // The foreign key cascades, so deleting a user leaves no orphan rows.
+    const token = await tokenFor();
+    await request(app).put('/api/progress').set(auth(token)).send({ progress: sampleProgress });
+    db.prepare('DELETE FROM users').run();
+    const left = db.prepare('SELECT COUNT(*) AS n FROM lesson_progress').get() as { n: number };
+    expect(left.n).toBe(0);
+  });
+});
