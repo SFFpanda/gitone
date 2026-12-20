@@ -1,0 +1,26 @@
+.sim .stage > .chart { margin-bottom: 18px; }
+
+/* The arc itself, drawn as the stations the signal passes through. */
+.arc { display: grid; gap: 10px; margin: 0 0 18px; }
+.arc > div {
+  display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 12px;
+  border: 1px solid var(--line); border-left: 3px solid var(--blue);
+  border-radius: 10px; padding: 10px 14px; background: var(--surface);
+}
+.arc > div.blocked { border-left-color: var(--red); background: var(--red-bg); }
+.arc > div.silent { opacity: 0.45; }
+.arc .num { font-variant-numeric: tabular-nums; color: var(--mute); font-size: 0.8rem; text-align: center; }
+.arc .what b { display: block; font-size: 0.98rem; }
+.arc .what small { color: var(--mute); font-size: 0.8rem; }
+.arc .when { text-align: right; font-variant-numeric: tabular-nums; }
+.arc .when b { display: block; font-size: 0.95rem; }
+.arc .when small { color: var(--mute); font-size: 0.76rem; }
+
+/* The 0 to 4+ scale a neurologist writes down. */
+.gradebar { display: flex; gap: 6px; margin: 0 0 6px; }
+.gradebar div {
+  flex: 1 1 0; border: 1px solid var(--line); border-radius: 8px; padding: 8px 6px;
+  text-align: center; background: var(--bg); font-size: 0.78rem; color: var(--mute);
+}
+.gradebar div.on { border-color: var(--red); background: var(--red-bg); color: var(--ink); font-weight: 650; }
+.gradecap { color: var(--mute); font-size: 0.82rem; margin: 0 0 18px; }

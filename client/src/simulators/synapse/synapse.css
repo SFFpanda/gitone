@@ -1,0 +1,16 @@
+.sim .stage > .chart { margin-bottom: 18px; }
+
+/* The four twitches of a train-of-four, drawn as the bars a clinic reads. */
+.twitches { display: flex; align-items: flex-end; gap: 10px; height: 150px; margin: 0 0 6px; padding: 0 2px; }
+.twitches div { flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 6px; }
+.twitches i { display: block; width: 100%; background: var(--red); border-radius: 4px 4px 0 0; min-height: 2px; transition: height 0.18s ease; }
+.twitches i.failed { background: var(--line); }
+.twitches span { font-size: 0.72rem; color: var(--mute); font-variant-numeric: tabular-nums; }
+.twitchcap { color: var(--mute); font-size: 0.82rem; margin: 0 0 18px; }
+
+.chain { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px; margin: 0 0 18px; }
+.chain div { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--surface); }
+.chain div.weak { border-color: var(--red); }
+.chain span { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--mute); }
+.chain b { display: block; font-size: 1.15rem; font-variant-numeric: tabular-nums; margin: 2px 0 1px; }
+.chain small { color: var(--mute); font-size: 0.76rem; }

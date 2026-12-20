@@ -16,6 +16,10 @@ import NephronSim from './simulators/nephron/NephronSim';
 import OxygenSim from './simulators/oxygen/OxygenSim';
 import SpirometrySim from './simulators/spirometry/SpirometrySim';
 import ThyroidSim from './simulators/thyroid/ThyroidSim';
+import SynapseSim from './simulators/synapse/SynapseSim';
+import ReflexSim from './simulators/reflex/ReflexSim';
+import MuscleSim from './simulators/muscle/MuscleSim';
+import ImmuneSim from './simulators/immune/ImmuneSim';
 import PharmacokineticsSim from './simulators/pharmacokinetics/PharmacokineticsSim';
 import './App.css';
 
@@ -103,6 +107,10 @@ export default function App() {
             <Route path="/simulators/acid-base" element={<AcidBaseSim />} />
             <Route path="/simulators/nephron" element={<NephronSim />} />
             <Route path="/simulators/thyroid" element={<ThyroidSim />} />
+            <Route path="/simulators/synapse" element={<SynapseSim />} />
+            <Route path="/simulators/reflex" element={<ReflexSim />} />
+            <Route path="/simulators/muscle" element={<MuscleSim />} />
+            <Route path="/simulators/immune" element={<ImmuneSim />} />
             <Route path="/patient" element={<VirtualPatient />} />
             <Route path="/signin" element={<SignIn mode="signin" />} />
             <Route path="/signup" element={<SignIn mode="signup" />} />

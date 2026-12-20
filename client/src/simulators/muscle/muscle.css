@@ -1,0 +1,16 @@
+.sim .stage > .chart { margin-bottom: 18px; }
+
+/* A sarcomere, drawn to the length the sliders say it is. */
+.sarcomere { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px 12px; background: var(--surface); margin: 0 0 6px; }
+.sarcomere svg { display: block; width: 100%; height: auto; }
+.sarcomere .zdisc { stroke: var(--ink); stroke-width: 3; }
+.sarcomere .thick { fill: var(--red); }
+.sarcomere .thin { fill: var(--blue); }
+.sarcomere .overlap { fill: var(--red); opacity: 0.22; }
+.sarcomere .tick { stroke: var(--line); stroke-width: 1; }
+.sarcomere text { fill: var(--mute); font: 500 11px var(--body); }
+.sarcap { color: var(--mute); font-size: 0.82rem; margin: 0 0 18px; }
+
+.regions { display: flex; gap: 6px; margin: 0 0 18px; }
+.regions div { flex: 1 1 0; border: 1px solid var(--line); border-radius: 8px; padding: 8px 6px; text-align: center; background: var(--bg); font-size: 0.78rem; color: var(--mute); }
+.regions div.on { border-color: var(--red); background: var(--red-bg); color: var(--ink); font-weight: 650; }

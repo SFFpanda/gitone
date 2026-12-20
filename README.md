@@ -8,7 +8,7 @@ for a one-page visual overview.
 
 ## Status
 
-Phase 0, eleven of the fifteen simulators, the accounts layer and the virtual patient are built. Heart and circulation, Lungs, Kidney and acid–base, and Hormones and metabolism are complete organ systems.
+Phase 0, all fifteen simulators, the accounts layer and the virtual patient are built. Every organ system in the plan — Nerves and signalling, Heart and circulation, Lungs, Kidney and acid–base, Hormones and metabolism, and Muscle and immunity — is complete. What is left is the Learn and Classroom layers on top of them.
 
 | Part | State |
 |---|---|
@@ -29,7 +29,10 @@ Phase 0, eleven of the fifteen simulators, the accounts layer and the virtual pa
 | Acid–base simulator (Henderson–Hasselbalch) | Done |
 | Nephron simulator (segment-by-segment tubule) | Done |
 | Thyroid axis simulator (three-hormone feedback loop) | Done |
-| 4 remaining simulators | Planned |
+| Synapse simulator (neuromuscular junction, train-of-four) | Done |
+| Reflex arc simulator (monosynaptic pathway with lesions) | Done |
+| Muscle contraction simulator (Hill model, length–tension) | Done |
+| Immune response simulator (population dynamics) | Done |
 | Learn, Classroom | Planned |
 
 ## Run it
