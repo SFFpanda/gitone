@@ -10,7 +10,14 @@ import { progressRoutes } from './routes/progress';
 export function createApp(db: Database.Database) {
   const app = express();
 
-  app.use(cors());
+  // On a laptop any origin is fine. On a public deployment set CORS_ORIGIN to
+  // the site's address (comma-separated for more than one) so only that page
+  // can call this API with a user's token.
+  const origins = (process.env.CORS_ORIGIN ?? '')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
+  app.use(cors(origins.length ? { origin: origins } : {}));
   // Saved experiments are small; a cap keeps a bad request from eating memory.
   app.use(express.json({ limit: '64kb' }));
 

@@ -6,7 +6,7 @@ const modules = [
   ['Virtual patient', 'One patient whose systems are linked. Treat them through five clinical cases and get a scored debrief.'],
   ['Learn', 'Guided lessons, quizzes set inside the simulators, flashcards and a glossary.'],
   ['Profile', 'Accounts and roles, saved experiments, progress and badges.'],
-  ['Everywhere', 'Works on a phone, in dark mode, offline, and with a keyboard.'],
+  ['Everywhere', 'Phone, dark mode, keyboard. Installs like an app, and the simulators, patient and lessons keep working with no network.'],
 ];
 
 export default function Home() {

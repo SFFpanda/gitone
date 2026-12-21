@@ -35,6 +35,9 @@ Phase 0, all fifteen simulators, the accounts layer, the virtual patient and the
 | Immune response simulator (population dynamics) | Done |
 | Learn: 6 guided lessons, graded by the engine | Done, 187 tests |
 | Lesson progress, locally and per account | Done |
+| Offline support (service worker, installable) | Done |
+| CI: types, tests and build on every push | Done |
+| Deployment config (GitHub Pages + Render) | Done, needs switching on |
 
 ## Run it
 
@@ -72,6 +75,57 @@ npm run build
 ```bash
 npx vitest run
 ```
+
+## Offline
+
+The front end registers a service worker in production builds. Once a page
+has loaded, every simulator, the virtual patient and all the Learn lessons
+keep working with no network at all, because every model is computed in the
+browser. The app can also be installed to a phone's home screen.
+
+What does *not* work offline, by design: signing in, saving experiments and
+share links. Those need the API, and a cached answer there would be worse
+than an honest failure, so API requests are never cached.
+
+The worker is generated at build time by `client/scripts/build-sw.mjs`, which
+reads the hashed filenames Vite produced and stamps the cache with a build id,
+so a new deploy replaces the old cache rather than adding to it.
+
+## Deploying
+
+The two halves deploy separately. The front end is a static build and works
+on its own; the API is only needed for accounts.
+
+**Front end — GitHub Pages.** `.github/workflows/pages.yml` builds and
+deploys it on every push to `main`. Enable it once, under
+*Settings -> Pages -> Source -> GitHub Actions*. The app uses hash routing,
+so no rewrite rules are needed and it works from a project sub-path. Vercel
+or Netlify work equally well: build `client`, publish `client/dist`.
+
+**API — Render.** `render.yaml` is a blueprint: *New -> Blueprint* and point
+it at the repository. Render generates `JWT_SECRET` itself. Two things to
+know about the free plan:
+
+- There is no persistent disk, so the SQLite file is wiped on each deploy and
+  restart. Accounts do not survive. Mount a disk and point `DATABASE_FILE` at
+  it if they need to.
+- The instance sleeps when idle, so the first request after a quiet spell
+  takes a few seconds.
+
+**Joining them up.** Set the `VITE_API_URL` repository variable
+(*Settings -> Secrets and variables -> Actions -> Variables*) to the API's
+address and re-run the Pages workflow, then set `CORS_ORIGIN` on Render to
+the Pages address. Until you do, the deployed site still runs every
+simulator; only sign-in is unavailable.
+
+Never commit `JWT_SECRET`. It is read from the environment and has no
+default: without it the server starts with a random one and warns, which
+signs everyone out on restart.
+
+## Continuous integration
+
+`.github/workflows/ci.yml` type-checks, tests and builds both halves on every
+push and pull request.
 
 ## How the code is organised
 

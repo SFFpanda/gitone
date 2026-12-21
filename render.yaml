@@ -1,0 +1,30 @@
+# Render blueprint for the PhysioLab API.
+#
+# Render reads this when you create a Blueprint from the repository. The front
+# end is a static build and does not belong here; GitHub Pages serves it (see
+# .github/workflows/pages.yml), as would Vercel or Netlify.
+services:
+  - type: web
+    name: physiolab-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: '22'
+      # Generated once by Render and kept. Changing it signs everyone out.
+      - key: JWT_SECRET
+        generateValue: true
+      # The address of the deployed front end, so only it may call this API
+      # with a user's token. Set this by hand after Pages is live.
+      - key: CORS_ORIGIN
+        sync: false
+      # NOTE: the free plan has no persistent disk, so this SQLite file is
+      # wiped on every deploy and whenever the instance restarts. Fine for a
+      # demo; add a paid disk mounted at /var/data (and point DATABASE_FILE at
+      # it) if accounts need to survive.
+      - key: DATABASE_FILE
+        value: data/physiolab.db

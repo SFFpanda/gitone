@@ -1,0 +1,58 @@
+# Publishes the front end to GitHub Pages.
+#
+# The simulators, the virtual patient and the Learn lessons all run in the
+# browser, so the Pages site is a complete, working PhysioLab on its own.
+# Signing in and saving experiments need the API, which is deployed
+# separately; set the VITE_API_URL repository variable to its address to
+# switch those on.
+#
+# Before the first run: Settings -> Pages -> Source -> GitHub Actions.
+name: Deploy front end to Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - run: npm ci
+      - run: npm run build
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+      # Pages serves the artifact as-is, and Jekyll would otherwise drop the
+      # files and folders whose names begin with an underscore.
+      - run: touch dist/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: client/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
