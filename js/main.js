@@ -1,12 +1,31 @@
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+  const isLight = () => root.dataset.theme === 'light';
+
+  // theme
+  const themeBtn = document.querySelector('.nav__theme');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const syncTheme = () => {
+    const light = isLight();
+    themeBtn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+    themeMeta.setAttribute('content', light ? '#f5f3ee' : '#07080a');
+  };
+  syncTheme();
+  themeBtn.addEventListener('click', () => {
+    if (isLight()) delete root.dataset.theme; else root.dataset.theme = 'light';
+    try { localStorage.setItem('theme', isLight() ? 'light' : 'dark'); } catch (e) {}
+    syncTheme();
+    window.dispatchEvent(new Event('themechange'));
+  });
 
   // sparkle
   const sparkle = (c, r, a) => {
     if (a <= 0.01) return;
     c.save();
-    c.shadowColor = `rgba(240,205,140,${Math.min(1, a)})`; c.shadowBlur = r * 3;
-    c.fillStyle = `rgba(226,192,128,${Math.min(1, a)})`;
+    const L = isLight();
+    c.shadowColor = L ? `rgba(196,150,70,${Math.min(1, a)})` : `rgba(240,205,140,${Math.min(1, a)})`; c.shadowBlur = r * 3;
+    c.fillStyle = L ? `rgba(176,132,52,${Math.min(1, a * 1.2)})` : `rgba(226,192,128,${Math.min(1, a)})`;
     c.beginPath();
     c.moveTo(0, -r * 2); c.quadraticCurveTo(0, 0, r * 2, 0); c.quadraticCurveTo(0, 0, 0, r * 2);
     c.quadraticCurveTo(0, 0, -r * 2, 0); c.quadraticCurveTo(0, 0, 0, -r * 2); c.fill();
@@ -14,7 +33,7 @@
     c.fillStyle = `rgba(255,248,230,${Math.min(1, a * 1.1)})`;
     c.beginPath(); c.arc(0, 0, Math.max(0.6, r * 0.28), 0, Math.PI * 2); c.fill();
     if (r > 3.2) {
-      c.strokeStyle = `rgba(240,210,150,${a * 0.45})`; c.lineWidth = 0.6;
+      c.strokeStyle = L ? `rgba(176,132,52,${a * 0.45})` : `rgba(240,210,150,${a * 0.45})`; c.lineWidth = 0.6;
       c.beginPath(); c.moveTo(-r * 4, 0); c.lineTo(r * 4, 0); c.moveTo(0, -r * 4); c.lineTo(0, r * 4); c.stroke();
     }
     c.restore();
@@ -91,7 +110,16 @@
     let tiltTarget = 0, tilt = 0;
     const bits = Array.from({ length: 400 }, () => (Math.random() > 0.5 ? '1' : '0'));
 
-    const SILVER = [232, 236, 241], TEAL = [79, 209, 197], GOLD = [222, 186, 120];
+    const SILVER = [], TEAL = [], GOLD = [], HALO = [];
+    const palette = () => {
+      const L = isLight();
+      SILVER.splice(0, 3, ...(L ? [34, 39, 48] : [232, 236, 241]));
+      TEAL.splice(0, 3, ...(L ? [13, 138, 128] : [79, 209, 197]));
+      GOLD.splice(0, 3, ...(L ? [176, 132, 52] : [222, 186, 120]));
+      HALO.splice(0, 3, ...(L ? [245, 243, 238] : [7, 8, 10]));
+    };
+    palette();
+    window.addEventListener('themechange', () => { palette(); if (reduceMotion) draw(); });
     const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
     const PAIRS = [[TEAL, SILVER], [SILVER, TEAL], [GOLD, SILVER], [SILVER, GOLD], [SILVER, SILVER]];
     const pairOf = Array.from({ length: 400 }, () => {
@@ -189,7 +217,7 @@
           const s = 0.65 + depth * 0.6;
           ctx.save();
           ctx.translate(p.x, p.y); ctx.scale(s, s);
-          ctx.lineWidth = 4; ctx.strokeStyle = rgba([7, 8, 10], 0.9 * f);
+          ctx.lineWidth = 4; ctx.strokeStyle = rgba(HALO, 0.9 * f);
           ctx.strokeText(it.ch, 0, 0);
           if (accent === GOLD) { ctx.shadowColor = rgba(GOLD, 0.9 * f); ctx.shadowBlur = 8; }
           ctx.fillStyle = rgba(accent, (0.15 + depth * 0.8) * f * (accent === GOLD ? 1.25 : 1));
@@ -250,7 +278,11 @@
       amb.width = W * d; amb.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
       build();
     };
-    const col = (t, a) => t === 'teal' ? `rgba(79,209,197,${a})` : t === 'gold' ? `rgba(201,169,110,${a})` : `rgba(232,236,241,${a})`;
+    const col = (t, a) => {
+      if (isLight()) { a *= 1.35; return t === 'teal' ? `rgba(13,138,128,${a})` : t === 'gold' ? `rgba(156,118,51,${a})` : `rgba(20,23,28,${a})`; }
+      return t === 'teal' ? `rgba(79,209,197,${a})` : t === 'gold' ? `rgba(201,169,110,${a})` : `rgba(232,236,241,${a})`;
+    };
+    window.addEventListener('themechange', () => { if (reduceMotion) paint(); });
 
     const glyph = (it, a) => {
       const s = it.s;
