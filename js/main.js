@@ -180,7 +180,7 @@
       }
       items.sort((m, n) => m.z - n.z);
 
-      ctx.font = '500 11px "JetBrains Mono", monospace';
+      ctx.font = '700 19px "Cormorant Garamond", serif';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.lineCap = 'round';
       for (const it of items) {
@@ -290,8 +290,8 @@
       g.beginPath();
       switch (it.kind) {
         case 'star': sparkle(g, s, a); return;
-        case 'bit': g.font = `500 ${s + 3}px "JetBrains Mono", monospace`; g.fillText(it.ch, 0, 0); return;
-        case 'brace': g.font = `400 ${s + 2}px "JetBrains Mono", monospace`; g.fillText('{ }', 0, 0); return;
+        case 'bit': g.font = `500 ${s + 5}px "Cormorant Garamond", serif`; g.fillText(it.ch, 0, 0); return;
+        case 'brace': g.font = `400 ${s + 4}px "Cormorant Garamond", serif`; g.fillText('{ }', 0, 0); return;
         case 'hex':
           for (let k = 0; k < 6; k++) { const t = Math.PI / 3 * k + Math.PI / 6; g.lineTo(Math.cos(t) * s, Math.sin(t) * s); }
           g.closePath(); g.moveTo(s * 0.87, -s * 0.5); g.lineTo(s * 1.7, -s); break;
@@ -313,7 +313,7 @@
           g.moveTo(0, -s); g.lineTo(s * 0.8, -s * 0.65); g.lineTo(s * 0.75, s * 0.1);
           g.quadraticCurveTo(s * 0.5, s * 0.75, 0, s); g.quadraticCurveTo(-s * 0.5, s * 0.75, -s * 0.75, s * 0.1);
           g.lineTo(-s * 0.8, -s * 0.65); g.closePath(); break;
-        case 'txt': g.font = `400 ${s + 1}px "JetBrains Mono", monospace`; g.fillText(it.str, 0, 0); return;
+        case 'txt': g.font = `400 ${s + 3}px "Cormorant Garamond", serif`; g.fillText(it.str, 0, 0); return;
         case 'glider': {
           const c = s * 0.55;
           [[0, -1], [1, 0], [-1, 1], [0, 1], [1, 1]].forEach(([x, y]) => { g.moveTo(x * c + c * 0.28, y * c); g.arc(x * c, y * c, c * 0.28, 0, Math.PI * 2); });
